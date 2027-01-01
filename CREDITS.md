@@ -1,6 +1,7 @@
-# Credits — SceneryStackTemplate
+# Credits — Ising Model
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+Three-screen SceneryStack simulation of the two-dimensional Ising model. The screens follow the
+"Ising Model" entry in [Baton's list of future simulations](https://github.com/OpenLyceum/Baton/blob/main/doc/future-simulations.md#ising-model).
 
 ## License
 

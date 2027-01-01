@@ -1,13 +1,14 @@
-# SceneryStack Template
+# Ising Model
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-A reusable SceneryStack simulation template for one or N screens, built with
-[SceneryStack](https://scenerystack.org/), Vite 8, TypeScript 7, and Biome 2.
+Flip spins on a square lattice, watch magnetic domains grow as it cools, and estimate the temperature of its phase transition from fluctuations.
 
 ## Features
 
-- SceneryStack scaffold with model/view separation (`rename` + `scaffold-screens` for one or N screens)
+- **Neighbors** — pick a spin on a 6 × 6 lattice, predict the energy change of flipping it from its four bonds, and see how likely a heat bath is to accept the flip
+- **Domains** — heat and cool a lattice of up to 128 × 128 spins, watch domains grow or dissolve, and compare snapshots and the average magnetization
+- **Transition** — run repeated temperature sweeps for four lattice sizes, then use the peaks in susceptibility and heat capacity to estimate the transition temperature and its uncertainty
 - English, Spanish, and French localization via `StringManager`
 - Default and projector color profiles
 - Progressive Web App (installable, offline-capable)
@@ -52,12 +53,9 @@ npm start        # dev server → http://localhost:5173
 | `npm run format` | Auto-format all files |
 | `npm run fix` | Lint + auto-fix |
 | `npm run icons` | Regenerate PNG icons from `public/icons/icon.svg` |
-| `npm run rename` | Sim-level fork/rename (`--id`, `--name`) |
-| `npm run scaffold-screens` | Emit N fleet-named screen packages from `sim-screen/` (`--shared-model` optional) |
 | `npm run release` | `check && lint && check:architecture && build && test`, then version patch + push tags |
 | `npm run clean` | Remove `dist/` |
 
-New sims start at `version: "0.0.0"` in `package.json`. Bump only when cutting a release (for example `npm version patch` and a matching git tag). Keep `name` in kebab-case; it is separate from the SceneryStack sim identifier in `src/init.ts`, which reads its `version` from `package.json`.
 
 ## Tech Stack
 

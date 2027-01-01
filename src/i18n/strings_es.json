@@ -1,27 +1,178 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Modelo de Ising",
   "screens": {
-    "sim": "Simulación"
+    "neighbors": "Vecinos",
+    "domains": "Dominios",
+    "transition": "Transición"
+  },
+  "common": {
+    "temperature": "Temperatura",
+    "temperaturePattern": "{{value}} J/k",
+    "sizePattern": "{{size}} × {{size}}",
+    "latticeSize": "Tamaño de la red"
+  },
+  "neighbors": {
+    "question": "Invertir el espín marcado cambia la energía en ΔE. ¿Cuánto vale ΔE, en unidades de J?",
+    "check": "Comprobar",
+    "flip": "Invertir el espín",
+    "newSpins": "Nuevos espines al azar",
+    "correct": "Correcto.",
+    "incorrectPattern": "No es {{value}}.",
+    "bondsPattern": "{{aligned}} alineados, {{opposed}} opuestos",
+    "beforePattern": "Los cuatro enlaces ahora: {{value}} J",
+    "afterPattern": "Después de invertir: {{value}} J",
+    "changePattern": "ΔE = {{value}} J",
+    "scorePattern": "Predicciones correctas: {{correct}} de {{total}}",
+    "metropolisHeading": "¿Lo invertiría el calor?",
+    "probabilityPattern": "Probabilidad de aceptar esta inversión: {{value}}",
+    "probabilityHint": "Comprueba una predicción para ver la probabilidad de aceptar esta inversión.",
+    "energyRule": "E = −J Σ s<sub>i</sub>s<sub>j</sub>: un par alineado cuenta −J y un par opuesto, +J.",
+    "energyPattern": "Energía total: {{value}} J",
+    "magnetizationPattern": "Magnetización: {{value}}",
+    "edgeNote": "El borde tenue repite el lado opuesto: la red se cierra sobre sí misma.",
+    "latticeHelpHeading": "Red",
+    "moveSelection": "Seleccionar un espín vecino"
+  },
+  "domains": {
+    "randomSpins": "Espines al azar",
+    "alignedSpins": "Todos hacia arriba",
+    "takeSnapshot": "Tomar instantánea",
+    "magnetizationAxis": "|m|",
+    "sweepsAxis": "Barridos",
+    "graphTitle": "Magnetización absoluta por espín",
+    "magnetizationPattern": "|m| = {{value}}",
+    "energyPattern": "E/N = {{value}} J",
+    "sweepsPattern": "Barridos a esta temperatura: {{count}}",
+    "averagePattern": "|m| medio de los últimos {{window}} barridos: {{value}}",
+    "averageWaitingPattern": "|m| medio aparece tras {{window}} barridos a una misma temperatura.",
+    "stuck": "Sigue dividida en dominios: una frontera recta puede durar muchísimo. Caliéntala o empieza de nuevo.",
+    "snapshotsHeading": "Instantáneas",
+    "snapshotsHint": "Toma una instantánea para comparar temperaturas.",
+    "snapshotTemperaturePattern": "T = {{value}} J/k",
+    "snapshotSweepsPattern": "{{count}} barridos"
+  },
+  "transition": {
+    "magnetization": "Magnetización |m|",
+    "susceptibility": "Susceptibilidad χ",
+    "heatCapacity": "Capacidad calorífica C",
+    "magnetizationAxis": "|m|",
+    "susceptibilityAxis": "χ (1/J)",
+    "heatCapacityAxis": "C por espín (k)",
+    "scaledAxis": "Fracción del máximo",
+    "temperatureAxis": "Temperatura (J/k)",
+    "scalePeaks": "Llevar cada pico a 1",
+    "runSweep": "Iniciar un recorrido",
+    "stopSweep": "Detener",
+    "clearData": "Borrar",
+    "idleStatus": "Inicia un recorrido de caliente a frío. Repítelo para ver cuánto varía el resultado.",
+    "runningPattern": "{{size}} × {{size}} a {{temperature}} J/k",
+    "tableHeading": "Temperaturas de los picos (J/k)",
+    "sizeHeader": "Tamaño",
+    "sweepsHeader": "Recorridos",
+    "susceptibilityHeader": "Pico de χ",
+    "heatCapacityHeader": "Pico de C",
+    "spreadPattern": "{{min}} a {{max}}",
+    "noData": "–",
+    "estimateHeading": "Transición de una red infinita",
+    "estimate": "Estimación",
+    "uncertainty": "Incertidumbre",
+    "uncertaintyPattern": "± {{value}} J/k",
+    "check": "Comprobar la estimación",
+    "showExact": "Mostrar el resultado exacto",
+    "checkHint": "Inicia un recorrido antes de comprobar una estimación.",
+    "tightPattern": "Sí: el valor exacto, {{exact}} J/k, está dentro de tu banda.",
+    "widePattern": "El valor exacto, {{exact}} J/k, está dentro de tu banda, pero esta es ancha. Con redes más grandes y recorridos repetidos puedes estrecharla.",
+    "outside": "El valor exacto está fuera de tu banda. Observa cómo se desplazan los picos al crecer la red y sigue la tendencia."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "up": "hacia arriba",
+      "down": "hacia abajo",
+      "minusPattern": "menos {{value}}",
+      "plusPattern": "más {{value}}"
+    },
+    "neighbors": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "Una red de 6 por 6 espines, cada uno orientado hacia arriba o hacia abajo. Hay un espín seleccionado y se dibujan sus cuatro enlaces. La red se cierra sobre sí misma en los bordes.",
+        "controlArea": "Los controles registran una predicción del cambio de energía al invertir el espín seleccionado, la comprueban, invierten el espín, generan nuevos espines al azar y ajustan la temperatura de la regla de Metropolis.",
+        "interactionHint": "Selecciona un espín con las flechas, cuenta cuántos vecinos están alineados con él y predice el cambio de energía."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "El espín seleccionado está en la fila {{row}}, columna {{column}}, orientado {{spin}}. Encima: {{above}}; a la derecha: {{right}}; debajo: {{below}}; a la izquierda: {{left}}. Energía total {{energy}} J, magnetización {{magnetization}}.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "lattice": "Red de espines",
+        "latticeHelp": "Usa las flechas para seleccionar un espín. Más allá de un borde, la selección pasa al lado opuesto.",
+        "predictionGroup": "Cambio de energía predicho, en unidades de J",
+        "predictionHelp": "Elige el cambio de energía que esperas al invertir el espín seleccionado.",
+        "checkHelp": "Compara tu predicción con la energía de los cuatro enlaces. Disponible después de elegir una predicción.",
+        "flipHelp": "Invierte el espín seleccionado y empieza una nueva predicción.",
+        "newSpinsHelp": "Orienta cada espín hacia arriba o hacia abajo al azar.",
+        "temperatureHelp": "Ajusta la temperatura usada para la probabilidad de que la regla de Metropolis acepte la inversión.",
+        "resetAllHelp": "Devuelve la red, la predicción y la puntuación a su estado inicial."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "selectedPattern": "Fila {{row}}, columna {{column}}, {{spin}}. Encima: {{above}}; a la derecha: {{right}}; debajo: {{below}}; a la izquierda: {{left}}.",
+        "checkedPattern": "{{verdict}} {{aligned}} vecinos alineados, {{opposed}} opuestos. La energía cambia en {{change}} J. Probabilidad de aceptar esta inversión: {{probability}}.",
+        "flippedPattern": "El espín seleccionado ahora está orientado {{spin}}. Energía total {{energy}} J.",
+        "newSpinsPattern": "Nuevos espines al azar. El espín seleccionado está orientado {{spin}}. Energía total {{energy}} J.",
+        "resetAll": "Red restablecida."
+      }
+    },
+    "domains": {
+      "screenSummary": {
+        "playArea": "Una red grande de espines en contacto con un baño térmico, una gráfica de la magnetización absoluta por espín en función de los barridos y una tira de hasta tres instantáneas.",
+        "controlArea": "Los controles ajustan la temperatura y el tamaño de la red, empiezan con espines al azar o alineados y toman instantáneas. Los controles de tiempo ejecutan barridos de Metropolis.",
+        "interactionHint": "Empieza con espines al azar a baja temperatura, toma una instantánea, luego calienta la red y compara."
+      },
+      "currentDetailsPattern": "Red de {{size}} por {{size}} a la temperatura de {{temperature}} J sobre k, tras unos {{sweeps}} barridos a esta temperatura. Magnetización absoluta por espín: {{magnetization}}. Instantáneas guardadas: {{snapshots}}.",
+      "controls": {
+        "temperatureHelp": "Ajusta la temperatura del baño térmico.",
+        "sizeHelp": "Ajusta el número de espines por lado. Al cambiarlo se empieza de nuevo con espines al azar.",
+        "randomSpinsHelp": "Empieza de nuevo con espines al azar, como a temperatura muy alta.",
+        "alignedSpinsHelp": "Empieza de nuevo con todos los espines hacia arriba, como a temperatura muy baja.",
+        "takeSnapshotHelp": "Guarda una imagen de la red con su temperatura y su magnetización. Solo se conservan las tres últimas.",
+        "resetAllHelp": "Devuelve la red, los ajustes y las instantáneas a su estado inicial."
+      },
+      "responses": {
+        "randomSpins": "Nuevo comienzo con espines al azar.",
+        "alignedSpins": "Nuevo comienzo con todos los espines hacia arriba.",
+        "snapshotPattern": "Instantánea tomada a la temperatura de {{temperature}} J sobre k, magnetización absoluta {{magnetization}}, tras {{sweeps}} barridos.",
+        "steadyPattern": "Magnetización absoluta media de los últimos {{window}} barridos: {{value}}.",
+        "resetAll": "Red, ajustes e instantáneas restablecidos."
+      }
+    },
+    "transition": {
+      "screenSummary": {
+        "playArea": "Una gráfica muestra una magnitud medida en función de la temperatura, con una curva por tamaño de red. Junto a una imagen pequeña de la red simulada, una tabla indica dónde alcanzaron su máximo la susceptibilidad y la capacidad calorífica.",
+        "controlArea": "Los controles eligen el tamaño de la red y la magnitud mostrada, inician un recorrido de temperatura y borran los datos. Después puedes introducir una estimación de la temperatura de transición con su incertidumbre, comprobarla y mostrar el resultado exacto.",
+        "interactionHint": "Inicia recorridos con varios tamaños, repítelos y usa los picos para estimar la temperatura de transición de una red infinita."
+      },
+      "idleDetailsPattern": "Recorridos terminados: {{count}}. {{peaks}}",
+      "runningDetailsPattern": "Hay un recorrido en curso de la red de {{size}} por {{size}}. Recorridos terminados: {{count}}.",
+      "peakPattern": "Para el tamaño {{size}}, el pico de susceptibilidad está en {{susceptibility}} y el de capacidad calorífica en {{heatCapacity}} J sobre k.",
+      "controls": {
+        "quantityGroup": "Magnitud mostrada",
+        "quantityHelp": "Elige qué muestra la gráfica en función de la temperatura.",
+        "scalePeaksHelp": "Divide cada curva de susceptibilidad o de capacidad calorífica por su máximo, para que las redes pequeñas sigan visibles.",
+        "sizeHelp": "Ajusta el tamaño de la red para el próximo recorrido.",
+        "runSweepHelp": "Mide la red a 33 temperaturas, de 3,2 a 1,6 J sobre k. Se guardan como máximo 10 recorridos por tamaño.",
+        "stopSweepHelp": "Detiene el recorrido y lo descarta.",
+        "clearDataHelp": "Quita todos los recorridos de la gráfica y de la tabla.",
+        "estimateHelp": "Ajusta tu estimación de la temperatura de transición, en J sobre k.",
+        "uncertaintyHelp": "Ajusta la mitad del ancho de la banda alrededor de tu estimación, en J sobre k.",
+        "checkHelp": "Indica si la temperatura de transición exacta está dentro de tu banda. Disponible tras un recorrido terminado.",
+        "showExactHelp": "Muestra el resultado exacto para una red infinita. Disponible después de comprobar una estimación.",
+        "resetAllHelp": "Quita los datos y devuelve cada ajuste a su estado inicial."
+      },
+      "responses": {
+        "startedPattern": "Recorrido de la red de {{size}} por {{size}} iniciado.",
+        "stopped": "Recorrido detenido y descartado.",
+        "completedPattern": "Recorrido terminado. Para el tamaño {{size}}, pico de susceptibilidad en {{susceptibility}} y de capacidad calorífica en {{heatCapacity}} J sobre k.",
+        "cleared": "Datos borrados.",
+        "resetAll": "Datos y ajustes restablecidos."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

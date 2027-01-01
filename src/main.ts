@@ -21,24 +21,35 @@ import "./brand.js";
 
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
+import { DomainsScreen } from "./domains/DomainsScreen.js";
+import IsingModelColors from "./IsingModelColors.js";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import { NeighborsScreen } from "./neighbors/NeighborsScreen.js";
+import { IsingModelPreferencesModel } from "./preferences/IsingModelPreferencesModel.js";
+import { IsingModelPreferencesNode } from "./preferences/IsingModelPreferencesNode.js";
+import { TransitionScreen } from "./transition/TransitionScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from isingModelQueryParameters.
+  const simPreferences = new IsingModelPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new NeighborsScreen({
+      name: stringManager.getScreenNames().neighborsStringProperty,
+      tandem: Tandem.ROOT.createTandem("neighborsScreen"),
+      backgroundColorProperty: IsingModelColors.backgroundColorProperty,
+    }),
+    new DomainsScreen({
+      name: stringManager.getScreenNames().domainsStringProperty,
+      tandem: Tandem.ROOT.createTandem("domainsScreen"),
+      backgroundColorProperty: IsingModelColors.backgroundColorProperty,
+    }),
+    new TransitionScreen({
+      name: stringManager.getScreenNames().transitionStringProperty,
+      tandem: Tandem.ROOT.createTandem("transitionScreen"),
+      backgroundColorProperty: IsingModelColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +65,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new IsingModelPreferencesNode(simPreferences, tandem),
           },
         ],
       },

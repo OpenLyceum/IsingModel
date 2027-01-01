@@ -1,27 +1,178 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Modèle d’Ising",
   "screens": {
-    "sim": "Simulation"
+    "neighbors": "Voisins",
+    "domains": "Domaines",
+    "transition": "Transition"
+  },
+  "common": {
+    "temperature": "Température",
+    "temperaturePattern": "{{value}} J/k",
+    "sizePattern": "{{size}} × {{size}}",
+    "latticeSize": "Taille du réseau"
+  },
+  "neighbors": {
+    "question": "Renverser le spin encadré change l’énergie de ΔE. Que vaut ΔE, en unités de J ?",
+    "check": "Vérifier",
+    "flip": "Renverser le spin",
+    "newSpins": "Nouveaux spins au hasard",
+    "correct": "Exact.",
+    "incorrectPattern": "Pas {{value}}.",
+    "bondsPattern": "{{aligned}} alignés, {{opposed}} opposés",
+    "beforePattern": "Les quatre liaisons : {{value}} J",
+    "afterPattern": "Après le renversement : {{value}} J",
+    "changePattern": "ΔE = {{value}} J",
+    "scorePattern": "Prédictions exactes : {{correct}} sur {{total}}",
+    "metropolisHeading": "La chaleur le renverserait-elle ?",
+    "probabilityPattern": "Probabilité d’accepter ce renversement : {{value}}",
+    "probabilityHint": "Vérifiez une prédiction pour voir la probabilité d’accepter ce renversement.",
+    "energyRule": "E = −J Σ s<sub>i</sub>s<sub>j</sub> : une paire alignée compte −J, une paire opposée +J.",
+    "energyPattern": "Énergie totale : {{value}} J",
+    "magnetizationPattern": "Aimantation : {{value}}",
+    "edgeNote": "La bordure pâle répète le bord opposé : le réseau se referme sur lui-même.",
+    "latticeHelpHeading": "Réseau",
+    "moveSelection": "Sélectionner un spin voisin"
+  },
+  "domains": {
+    "randomSpins": "Spins au hasard",
+    "alignedSpins": "Tous vers le haut",
+    "takeSnapshot": "Prendre un cliché",
+    "magnetizationAxis": "|m|",
+    "sweepsAxis": "Balayages",
+    "graphTitle": "Aimantation absolue par spin",
+    "magnetizationPattern": "|m| = {{value}}",
+    "energyPattern": "E/N = {{value}} J",
+    "sweepsPattern": "Balayages à cette température : {{count}}",
+    "averagePattern": "|m| moyen des {{window}} derniers balayages : {{value}}",
+    "averageWaitingPattern": "|m| moyen s’affiche après {{window}} balayages à une même température.",
+    "stuck": "Encore divisé en domaines : une frontière droite peut durer très longtemps. Réchauffez ou recommencez.",
+    "snapshotsHeading": "Clichés",
+    "snapshotsHint": "Prenez un cliché pour comparer les températures.",
+    "snapshotTemperaturePattern": "T = {{value}} J/k",
+    "snapshotSweepsPattern": "{{count}} balayages"
+  },
+  "transition": {
+    "magnetization": "Aimantation |m|",
+    "susceptibility": "Susceptibilité χ",
+    "heatCapacity": "Capacité thermique C",
+    "magnetizationAxis": "|m|",
+    "susceptibilityAxis": "χ (1/J)",
+    "heatCapacityAxis": "C par spin (k)",
+    "scaledAxis": "Fraction du maximum",
+    "temperatureAxis": "Température (J/k)",
+    "scalePeaks": "Ramener chaque pic à 1",
+    "runSweep": "Lancer un parcours",
+    "stopSweep": "Arrêter",
+    "clearData": "Effacer",
+    "idleStatus": "Lancez un parcours du chaud au froid. Répétez-le pour voir à quel point le résultat varie.",
+    "runningPattern": "{{size}} × {{size}} à {{temperature}} J/k",
+    "tableHeading": "Températures des pics (J/k)",
+    "sizeHeader": "Taille",
+    "sweepsHeader": "Parcours",
+    "susceptibilityHeader": "Pic de χ",
+    "heatCapacityHeader": "Pic de C",
+    "spreadPattern": "{{min}} à {{max}}",
+    "noData": "–",
+    "estimateHeading": "Transition d’un réseau infini",
+    "estimate": "Estimation",
+    "uncertainty": "Incertitude",
+    "uncertaintyPattern": "± {{value}} J/k",
+    "check": "Vérifier l’estimation",
+    "showExact": "Afficher le résultat exact",
+    "checkHint": "Lancez un parcours avant de vérifier une estimation.",
+    "tightPattern": "Oui : la valeur exacte, {{exact}} J/k, est dans votre bande.",
+    "widePattern": "La valeur exacte, {{exact}} J/k, est dans votre bande, mais celle-ci est large. De plus grands réseaux et des parcours répétés permettent de la resserrer.",
+    "outside": "La valeur exacte est hors de votre bande. Voyez comment les pics se déplacent quand le réseau grandit et suivez la tendance."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "up": "vers le haut",
+      "down": "vers le bas",
+      "minusPattern": "moins {{value}}",
+      "plusPattern": "plus {{value}}"
+    },
+    "neighbors": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "Un réseau de 6 sur 6 spins, chacun orienté vers le haut ou vers le bas. Un spin est sélectionné et ses quatre liaisons sont tracées. Le réseau se referme sur lui-même à ses bords.",
+        "controlArea": "Les commandes enregistrent une prédiction du changement d’énergie si le spin sélectionné est renversé, la vérifient, renversent le spin, tirent de nouveaux spins au hasard et règlent la température de la règle de Metropolis.",
+        "interactionHint": "Sélectionnez un spin avec les flèches, comptez les voisins alignés avec lui, puis prédisez le changement d’énergie."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "Le spin sélectionné est à la ligne {{row}}, colonne {{column}}, orienté {{spin}}. Au-dessus : {{above}} ; à droite : {{right}} ; au-dessous : {{below}} ; à gauche : {{left}}. Énergie totale {{energy}} J, aimantation {{magnetization}}.",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "lattice": "Réseau de spins",
+        "latticeHelp": "Utilisez les flèches pour sélectionner un spin. Au-delà d’un bord, la sélection passe au côté opposé.",
+        "predictionGroup": "Changement d’énergie prédit, en unités de J",
+        "predictionHelp": "Choisissez le changement d’énergie attendu si le spin sélectionné est renversé.",
+        "checkHelp": "Compare votre prédiction avec l’énergie des quatre liaisons. Disponible après le choix d’une prédiction.",
+        "flipHelp": "Renverse le spin sélectionné et commence une nouvelle prédiction.",
+        "newSpinsHelp": "Oriente chaque spin vers le haut ou vers le bas au hasard.",
+        "temperatureHelp": "Règle la température utilisée pour la probabilité que la règle de Metropolis accepte le renversement.",
+        "resetAllHelp": "Ramène le réseau, la prédiction et le score à leur état initial."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "selectedPattern": "Ligne {{row}}, colonne {{column}}, {{spin}}. Au-dessus : {{above}} ; à droite : {{right}} ; au-dessous : {{below}} ; à gauche : {{left}}.",
+        "checkedPattern": "{{verdict}} {{aligned}} voisins alignés, {{opposed}} opposés. L’énergie change de {{change}} J. Probabilité d’accepter ce renversement : {{probability}}.",
+        "flippedPattern": "Le spin sélectionné est maintenant orienté {{spin}}. Énergie totale {{energy}} J.",
+        "newSpinsPattern": "Nouveaux spins au hasard. Le spin sélectionné est orienté {{spin}}. Énergie totale {{energy}} J.",
+        "resetAll": "Réseau réinitialisé."
+      }
+    },
+    "domains": {
+      "screenSummary": {
+        "playArea": "Un grand réseau de spins en contact avec un thermostat, un graphique de l’aimantation absolue par spin en fonction des balayages et une bande d’au plus trois clichés.",
+        "controlArea": "Les commandes règlent la température et la taille du réseau, repartent de spins au hasard ou alignés et prennent des clichés. Les commandes de temps lancent des balayages de Metropolis.",
+        "interactionHint": "Partez de spins au hasard à basse température, prenez un cliché, puis réchauffez le réseau et comparez."
+      },
+      "currentDetailsPattern": "Réseau de {{size}} sur {{size}} à la température de {{temperature}} J sur k, après environ {{sweeps}} balayages à cette température. Aimantation absolue par spin : {{magnetization}}. Clichés conservés : {{snapshots}}.",
+      "controls": {
+        "temperatureHelp": "Règle la température du thermostat.",
+        "sizeHelp": "Règle le nombre de spins par côté. Le changer fait repartir de spins au hasard.",
+        "randomSpinsHelp": "Recommence avec des spins au hasard, comme à très haute température.",
+        "alignedSpinsHelp": "Recommence avec tous les spins vers le haut, comme à très basse température.",
+        "takeSnapshotHelp": "Conserve une image du réseau avec sa température et son aimantation. Seuls les trois derniers clichés sont gardés.",
+        "resetAllHelp": "Ramène le réseau, les réglages et les clichés à leur état initial."
+      },
+      "responses": {
+        "randomSpins": "Nouveau départ avec des spins au hasard.",
+        "alignedSpins": "Nouveau départ avec tous les spins vers le haut.",
+        "snapshotPattern": "Cliché pris à la température de {{temperature}} J sur k, aimantation absolue {{magnetization}}, après {{sweeps}} balayages.",
+        "steadyPattern": "Aimantation absolue moyenne des {{window}} derniers balayages : {{value}}.",
+        "resetAll": "Réseau, réglages et clichés réinitialisés."
+      }
+    },
+    "transition": {
+      "screenSummary": {
+        "playArea": "Un graphique montre une grandeur mesurée en fonction de la température, avec une courbe par taille de réseau. À côté d’une petite image du réseau simulé, un tableau indique où la susceptibilité et la capacité thermique ont atteint leur maximum.",
+        "controlArea": "Les commandes choisissent la taille du réseau et la grandeur affichée, lancent un parcours en température et effacent les données. Vous pouvez ensuite entrer une estimation de la température de transition avec son incertitude, la vérifier et afficher le résultat exact.",
+        "interactionHint": "Lancez des parcours pour plusieurs tailles, répétez-les et servez-vous des pics pour estimer la température de transition d’un réseau infini."
+      },
+      "idleDetailsPattern": "Parcours terminés : {{count}}. {{peaks}}",
+      "runningDetailsPattern": "Un parcours du réseau de {{size}} sur {{size}} est en cours. Parcours terminés : {{count}}.",
+      "peakPattern": "Pour la taille {{size}}, le pic de susceptibilité est à {{susceptibility}} et celui de capacité thermique à {{heatCapacity}} J sur k.",
+      "controls": {
+        "quantityGroup": "Grandeur affichée",
+        "quantityHelp": "Choisit ce que le graphique montre en fonction de la température.",
+        "scalePeaksHelp": "Divise chaque courbe de susceptibilité ou de capacité thermique par son maximum, pour que les petits réseaux restent visibles.",
+        "sizeHelp": "Règle la taille du réseau pour le prochain parcours.",
+        "runSweepHelp": "Mesure le réseau à 33 températures, de 3,2 à 1,6 J sur k. Au plus 10 parcours sont gardés par taille.",
+        "stopSweepHelp": "Arrête le parcours et l’abandonne.",
+        "clearDataHelp": "Retire tous les parcours du graphique et du tableau.",
+        "estimateHelp": "Règle votre estimation de la température de transition, en J sur k.",
+        "uncertaintyHelp": "Règle la demi-largeur de la bande autour de votre estimation, en J sur k.",
+        "checkHelp": "Indique si la température de transition exacte est dans votre bande. Disponible après un parcours terminé.",
+        "showExactHelp": "Affiche le résultat exact pour un réseau infini. Disponible après la vérification d’une estimation.",
+        "resetAllHelp": "Retire les données et ramène chaque réglage à son état initial."
+      },
+      "responses": {
+        "startedPattern": "Parcours du réseau de {{size}} sur {{size}} lancé.",
+        "stopped": "Parcours arrêté et abandonné.",
+        "completedPattern": "Parcours terminé. Pour la taille {{size}}, pic de susceptibilité à {{susceptibility}} et de capacité thermique à {{heatCapacity}} J sur k.",
+        "cleared": "Données effacées.",
+        "resetAll": "Données et réglages réinitialisés."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

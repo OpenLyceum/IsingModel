@@ -12,15 +12,17 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import { DomainsScreen } from "../../src/domains/DomainsScreen.js";
+import IsingModelColors from "../../src/IsingModelColors.js";
+import { NeighborsScreen } from "../../src/neighbors/NeighborsScreen.js";
+import { TransitionScreen } from "../../src/transition/TransitionScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new NeighborsScreen({ name: new StringProperty("Neighbors"), tandem: Tandem.OPT_OUT }),
+    new DomainsScreen({ name: new StringProperty("Domains"), tandem: Tandem.OPT_OUT }),
+    new TransitionScreen({ name: new StringProperty("Transition"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ IsingModelColors }),
 });

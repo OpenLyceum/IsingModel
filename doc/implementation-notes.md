@@ -1,144 +1,65 @@
-# Implementation Notes - SceneryStack Template
+# Ising Model — Implementation Notes
 
-Developer-facing notes on the **SceneryStackTemplate** scaffold. **Replace and expand this file when
-forking** to describe your sim's real architecture, following the outline in
-[Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md)
-(Architecture, Key design decisions, sim-specific sections, Testing). The sections below about
-the template itself (forking checklist, multi-screen, PWA, stubs) do not belong in a sim's notes.
-Until then, this documents what the template provides out of the box.
+Developer-facing notes for `ising-model`. The physics and every configured number are described for
+educators in [model.md](model.md).
 
-## Architecture Overview
-
-SceneryStackTemplate is the fleet-canonical starting point for new SceneryStack sims (one or N screens).
-It demonstrates Model–View separation, color profiles, localization, reset behavior, accessibility
-reference wiring, and reusable common components — **without** domain physics.
+## Architecture
 
 ```
-main.ts
-  └─ SimScreen             (Screen<SimModel, SimScreenView>)
-       ├─ SimModel          state + logic  (src/sim-screen/model/)  ← stub: add physics here
-       └─ SimScreenView     visuals        (src/sim-screen/view/)
-            ├─ SimScreenSummaryContent     (PDOM overview — reference a11y pattern)
-            └─ SimKeyboardHelpContent      (keyboard help dialog)
-
-src/common/
-  ├─ SimPanel.ts           pre-themed panel (uses SimColors)
-  ├─ SimButtonOptions.ts   flat button / combo-box option bundles
-  └─ TimeModel.ts          composable play/pause + elapsed time
-
-src/preferences/
-  ├─ SimPreferencesModel   sim-specific pref state
-  ├─ SimPreferencesNode    pref UI in Preferences → Simulation
-  └─ simQueryParameters    QueryStringMachine declarations
+src/
+  common/model/     IsingLattice (both updates), SpinRandom, ExactIsing
+  common/view/      SpinLatticeNode, GraphFrameNode, shared controls, number formatting
+  neighbors/        NeighborsModel; lattice of cells, prediction panel
+  domains/          DomainsModel; |m| graph, snapshot strip
+  transition/       TransitionModel, TemperatureSweep; sweep graph, peaks table, estimate panel
 ```
 
-Data flows Model → View through AXON `Property` objects (`.link()` / `.lazyLink()`). The view never
-integrates physics; the model never imports scenery.
+- `DomainsModel` composes the template's `TimeModel` as `timer`. Its clock counts sweeps, and the
+  speed multipliers are sweeps per second. The other two screens have no clock: Neighbors changes
+  only when the student acts, and Transition runs a job that ends by itself.
+- Models own all randomness through one `SpinRandom` per screen, seeded from the constants.
+- Views redraw on `latticeChangedEmitter` (spins) and `dataChangedEmitter` (measured points).
 
-## Forking checklist
+## Key design decisions
 
-### Automated rename + scaffold (recommended)
+- **Incremental energy and magnetization.** Each flip adds its own ΔE and Δs, so measuring costs
+  nothing. Tests recount from scratch after both kinds of update.
+- **Random-site Metropolis on Domains.** An ordered pass is faster but accepts every ΔE ≤ 0 flip in
+  sequence, which makes hot lattices blink. Random choice gives the dynamics usually described.
+- **Metropolis plus Wolff on Transition.** Near T_c a 32 × 32 or larger lattice needs hundreds to
+  thousands of Metropolis sweeps to forget its state. A cluster flip after each sweep removes most
+  of that slowdown, and both updates keep the Boltzmann distribution.
+- **Uncertainty from repeated sweeps.** Updates within a sweep are correlated, so the error bars and
+  the peak ranges compare independent sweeps.
+- **Fixed work per frame.** `TransitionModel.step` ignores dt. A sweep takes about 100 frames for
+  L = 8 or 16, 270 for 32 and 1100 for 64. Domains caps itself at 8 sweeps per frame and drops the rest.
+- **Own random generator.** A sweep of the 64 × 64 lattice draws hundreds of millions of numbers, so
+  `SpinRandom` implements sfc32 in a few integer operations.
+- **Bitmap lattice.** `SpinLatticeNode` writes one pixel per spin and scales the bitmap without
+  smoothing. Drawing rectangles left seams between rows at fractional screen scales.
+- **Hidden answers.** The Neighbors panel shows the acceptance probability only after a check,
+  because it gives ΔE away. On Transition the exact result unlocks after the first checked estimate.
 
-```sh
-npm run rename -- --id my-sim --name "My Simulation"
-npm run scaffold-screens -- --screens Intro,Lab   # or omit --screens for one screen
-npm run check
-```
+## Accessibility
 
-Or from the workspace: `Baton/scripts/create-sim.sh --repo MySim --name "My Simulation"`.
+- The Neighbors lattice is one focusable node. Each move speaks the row, column, spin and four
+  neighbors, without counting them for the student.
+- Aligned and opposed bonds differ in dash pattern as well as color, and lattice sizes differ in
+  marker shape.
+- The Domains summary rounds the sweep count to hundreds so that it does not change every frame.
+- Negative energies are spoken through `a11y.common.minusPattern`, since some screen readers skip a
+  minus sign.
+- The preferences dialog content has 1 × 1 local bounds so that keyboard focus highlights work while
+  it is empty.
 
-`scripts/rename-sim.ts` updates sim-level identifiers (package id, Colors, Preferences).
-`scripts/scaffold-screens.ts` emits fleet-named screen folders and wires main/strings/icons.
+## Testing
 
-### Manual steps (after rename/scaffold or if skipping the scripts)
-
-1. **`doc/model.md`** — educator physics (equations, ranges, simplifications).
-2. **`doc/implementation-notes.md`** — this file, rewritten for your architecture.
-3. **Screen model(s)** — real Properties, `step(dt)`, `reset()`; compose `TimeModel` if animated.
-4. **Screen view(s)** — play area + controls; wire `ResetAllButton` to `model.reset()`.
-5. **`*Colors.ts`** — sim palette (default + projector profiles).
-6. **Locale JSON** — title, strings, `a11y` keys; register locales in `init.ts`.
-7. **`public/icons/icon.svg`** → `npm run icons`; align theme color in `index.html` / vite config.
-8. **`tests/setup.ts`** — `init({ name: … })` must match `package.json` name after rename.
-9. **`AGENTS.md`** — sim-specific file map and pitfalls for AI assistants.
-
-## Common components (keep when forking)
-
-### SimPanel
-
-Every control panel should use `SimPanel` so projector-mode switching is automatic:
-
-```typescript
-import { SimPanel } from "../../common/SimPanel.js";
-const panel = new SimPanel(content);
-const panelWide = new SimPanel(content, { xMargin: 20 });
-```
-
-### TimeModel
-
-Compose into your screen model for animation (do not subclass `TimeModel`):
-
-```typescript
-export class MyModel implements TModel {
-  public readonly timer = new TimeModel();  // { initiallyPlaying: true } to auto-play
-
-  public step(dt: number): void {
-    if (!this.timer.isPlayingProperty.value) return;
-    this.stepOnce(dt);
-  }
-  public stepOnce(dt: number): void {  // step-forward calls this while paused
-    this.timer.advance(dt);
-    // physics uses this.timer.timeProperty.value
-  }
-  public reset(): void { this.timer.reset(); /* restore initial state */ }
-}
-```
-
-Wire `TimeControlNode` to `model.timer.isPlayingProperty` in the view (plus
-`timeSpeedProperty` / `timeSpeeds` when using `timeSpeedMultipliers`). The file is
-template-owned; configure it through options rather than editing a copy.
-
-### SimButtonOptions
-
-Spread flat button options into every push/round button and `TimeControlNode` (see `AGENTS.md`).
-Use `SIM_COMBO_BOX_OPTIONS` + `LIGHT_SURFACE_TEXT_FILL` for light control surfaces on dark panels.
-
-## Accessibility (reference implementation)
-
-The template is the **canonical OpenLyceum a11y reference**:
-
-- PDOM `accessibleName` on interactive nodes (prefer live `StringProperty`s).
-- `SimScreenSummaryContent` with a live `currentDetailsContent` `DerivedProperty` over model state.
-- Explicit `pdomOrder` + `SimKeyboardHelpContent`.
-- Strings under `a11y.<screenKey>` in locale JSON → `StringManager.getSimA11yStrings()` (per screen) and `getA11yStrings()` (whole tree).
-
-Full checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
-
-## Testing (fleet layout — keep when forking)
-
-| Path | Purpose |
-|---|---|
-| `vitest.config.ts` | `happy-dom`; `setupFiles: ["./tests/setup.ts"]`; `execArgv: ["--expose-gc"]` |
-| `tests/setup.ts` | Canvas/AudioContext mocks + `init()` before SceneryStack imports |
-| `tests/TimeModel.test.ts` | **Replace** with real model/physics tests mirroring `src/` |
-| `tests/memory-leak.test.ts` | WeakRef + `forceGC` dispose regression |
-| `tests/fuzz/fuzz.spec.ts` | Optional Playwright smoke via `?fuzz` |
-
-Run `npm test`. Expand `memory-leak.test.ts` when adding runtime-created nodes or Property links.
-
-## Multi-screen simulations
-
-Default is single-screen. To add screens, see **`doc/multi-screen.md`**: per-screen folders mirroring
-`src/sim-screen/`, `StringManager` screen-name getters, optional shared root model, a shared
-`src/common/{SimName}ScreenIcons.ts` module (`create{Screen}Icon()` factories wired as
-`homeScreenIcon` / `navigationBarIcon`), and register all screens in `main.ts`.
-
-## PWA
-
-After `npm run build`, the sim is installable offline via Workbox (`dist/manifest.webmanifest`).
-
-## Known template stubs (remove when forking)
-
-- `SimModel.step()` / `reset()` — empty placeholders until you add physics.
-- Placeholder play-area content in `SimScreenView` — replace with real UI.
-- `tests/TimeModel.test.ts` — sample only; add tests for your model under `tests/`.
+- `tests/common/model/IsingLattice.test.ts` — wrapping, ΔE of every site, running totals, both
+  updates against exact 4 × 4 averages, |m| at T = 2 against Yang's result, generator repeatability.
+- `tests/neighbors/model/NeighborsModel.test.ts` — one count per check, ΔE reversal, acceptance
+  probability, wrapping selection, reset.
+- `tests/domains/model/DomainsModel.test.ts` — playback speed, work cap, averaging window, history
+  window, the domain warning, snapshots, reset.
+- `tests/transition/model/TransitionModel.test.ts` — temperatures visited, peaks growing and moving
+  toward T_c, error bars, cancelled sweeps, verdicts, reset.
+- `tests/memory-leak.test.ts` — every model and disposable view node.

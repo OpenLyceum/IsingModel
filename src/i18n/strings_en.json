@@ -1,27 +1,178 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Ising Model",
   "screens": {
-    "sim": "Sim"
+    "neighbors": "Neighbors",
+    "domains": "Domains",
+    "transition": "Transition"
+  },
+  "common": {
+    "temperature": "Temperature",
+    "temperaturePattern": "{{value}} J/k",
+    "sizePattern": "{{size}} × {{size}}",
+    "latticeSize": "Lattice size"
+  },
+  "neighbors": {
+    "question": "Flipping the outlined spin changes the energy by ΔE. What is ΔE, in units of J?",
+    "check": "Check",
+    "flip": "Flip Spin",
+    "newSpins": "New Random Spins",
+    "correct": "Correct.",
+    "incorrectPattern": "Not {{value}}.",
+    "bondsPattern": "{{aligned}} aligned, {{opposed}} opposed",
+    "beforePattern": "Four bonds now: {{value}} J",
+    "afterPattern": "After the flip: {{value}} J",
+    "changePattern": "ΔE = {{value}} J",
+    "scorePattern": "Correct predictions: {{correct}} of {{total}}",
+    "metropolisHeading": "Would heat flip it?",
+    "probabilityPattern": "Chance of accepting this flip: {{value}}",
+    "probabilityHint": "Check a prediction to see the chance of accepting this flip.",
+    "energyRule": "E = −J Σ s<sub>i</sub>s<sub>j</sub>: an aligned pair counts −J, an opposed pair +J.",
+    "energyPattern": "Total energy: {{value}} J",
+    "magnetizationPattern": "Magnetization: {{value}}",
+    "edgeNote": "The faded border repeats the opposite edge: the lattice wraps around.",
+    "latticeHelpHeading": "Lattice",
+    "moveSelection": "Select a neighboring spin"
+  },
+  "domains": {
+    "randomSpins": "Random Spins",
+    "alignedSpins": "All Spins Up",
+    "takeSnapshot": "Take Snapshot",
+    "magnetizationAxis": "|m|",
+    "sweepsAxis": "Sweeps",
+    "graphTitle": "Absolute magnetization per spin",
+    "magnetizationPattern": "|m| = {{value}}",
+    "energyPattern": "E/N = {{value}} J",
+    "sweepsPattern": "Sweeps at this temperature: {{count}}",
+    "averagePattern": "Mean |m| of the last {{window}} sweeps: {{value}}",
+    "averageWaitingPattern": "Mean |m| appears after {{window}} sweeps at one temperature.",
+    "stuck": "Still split into domains: a straight boundary can last a very long time. Warm it, or start again.",
+    "snapshotsHeading": "Snapshots",
+    "snapshotsHint": "Take a snapshot to compare temperatures.",
+    "snapshotTemperaturePattern": "T = {{value}} J/k",
+    "snapshotSweepsPattern": "{{count}} sweeps"
+  },
+  "transition": {
+    "magnetization": "Magnetization |m|",
+    "susceptibility": "Susceptibility χ",
+    "heatCapacity": "Heat capacity C",
+    "magnetizationAxis": "|m|",
+    "susceptibilityAxis": "χ (1/J)",
+    "heatCapacityAxis": "C per spin (k)",
+    "scaledAxis": "Fraction of peak",
+    "temperatureAxis": "Temperature (J/k)",
+    "scalePeaks": "Scale each peak to 1",
+    "runSweep": "Run Temperature Sweep",
+    "stopSweep": "Stop Sweep",
+    "clearData": "Clear Data",
+    "idleStatus": "Run a sweep from hot to cold. Repeat it to see how much the result varies.",
+    "runningPattern": "{{size}} × {{size}} at {{temperature}} J/k",
+    "tableHeading": "Peak temperatures (J/k)",
+    "sizeHeader": "Size",
+    "sweepsHeader": "Sweeps",
+    "susceptibilityHeader": "χ peak",
+    "heatCapacityHeader": "C peak",
+    "spreadPattern": "{{min}} to {{max}}",
+    "noData": "–",
+    "estimateHeading": "Transition of an infinite lattice",
+    "estimate": "Estimate",
+    "uncertainty": "Uncertainty",
+    "uncertaintyPattern": "± {{value}} J/k",
+    "check": "Check Estimate",
+    "showExact": "Show exact result",
+    "checkHint": "Run a sweep before checking an estimate.",
+    "tightPattern": "Yes: the exact value, {{exact}} J/k, is inside your band.",
+    "widePattern": "The exact value, {{exact}} J/k, is inside your band, but the band is wide. Larger lattices and repeated sweeps support a narrower one.",
+    "outside": "The exact value is outside your band. See how the peaks move as the lattice grows, and follow the trend."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "up": "up",
+      "down": "down",
+      "minusPattern": "minus {{value}}",
+      "plusPattern": "plus {{value}}"
+    },
+    "neighbors": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "A 6 by 6 lattice of spins, each pointing up or down. One spin is selected and its four bonds are drawn. The lattice wraps around at its edges.",
+        "controlArea": "Controls record a prediction for the energy change of flipping the selected spin, check it, flip the spin, draw new random spins and set the temperature for the Metropolis rule.",
+        "interactionHint": "Select a spin with the arrow keys, count how many neighbors are aligned with it, then predict the energy change."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The selected spin is in row {{row}}, column {{column}}, pointing {{spin}}. Above it is {{above}}, right {{right}}, below {{below}}, left {{left}}. Total energy {{energy}} J, magnetization {{magnetization}}.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "lattice": "Spin lattice",
+        "latticeHelp": "Use the arrow keys to select a spin. Moving past an edge wraps to the opposite side.",
+        "predictionGroup": "Predicted energy change in units of J",
+        "predictionHelp": "Choose the energy change you expect from flipping the selected spin.",
+        "checkHelp": "Compares your prediction with the energy of the four bonds. Available after you choose a prediction.",
+        "flipHelp": "Flips the selected spin and starts a new prediction.",
+        "newSpinsHelp": "Sets every spin up or down at random.",
+        "temperatureHelp": "Sets the temperature used for the chance that the Metropolis rule accepts the flip.",
+        "resetAllHelp": "Returns the lattice, the prediction and the score to their starting state."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "selectedPattern": "Row {{row}}, column {{column}}, {{spin}}. Above {{above}}, right {{right}}, below {{below}}, left {{left}}.",
+        "checkedPattern": "{{verdict}} {{aligned}} neighbors aligned, {{opposed}} opposed. The energy changes by {{change}} J. Chance of accepting this flip: {{probability}}.",
+        "flippedPattern": "The selected spin now points {{spin}}. Total energy {{energy}} J.",
+        "newSpinsPattern": "New random spins. The selected spin points {{spin}}. Total energy {{energy}} J.",
+        "resetAll": "Lattice reset."
+      }
+    },
+    "domains": {
+      "screenSummary": {
+        "playArea": "A large lattice of spins in contact with a heat bath, a graph of the absolute magnetization per spin against sweeps, and a strip of up to three snapshots.",
+        "controlArea": "Controls set the temperature and the lattice size, start from random or aligned spins and take snapshots. Time controls run Metropolis sweeps.",
+        "interactionHint": "Play from random spins at a low temperature, take a snapshot, then warm the lattice and compare."
+      },
+      "currentDetailsPattern": "{{size}} by {{size}} lattice at temperature {{temperature}} J over k, after about {{sweeps}} sweeps at this temperature. Absolute magnetization per spin {{magnetization}}. {{snapshots}} snapshots kept.",
+      "controls": {
+        "temperatureHelp": "Sets the temperature of the heat bath.",
+        "sizeHelp": "Sets the number of spins along each side. Changing it starts again from random spins.",
+        "randomSpinsHelp": "Starts again with every spin random, as if very hot.",
+        "alignedSpinsHelp": "Starts again with every spin up, as if very cold.",
+        "takeSnapshotHelp": "Keeps a picture of the lattice with its temperature and magnetization. Only the last three are kept.",
+        "resetAllHelp": "Returns the lattice, the settings and the snapshots to their starting state."
+      },
+      "responses": {
+        "randomSpins": "Started again from random spins.",
+        "alignedSpins": "Started again with every spin up.",
+        "snapshotPattern": "Snapshot taken at temperature {{temperature}} J over k, absolute magnetization {{magnetization}}, after {{sweeps}} sweeps.",
+        "steadyPattern": "Mean absolute magnetization over the last {{window}} sweeps: {{value}}.",
+        "resetAll": "Lattice, settings and snapshots reset."
+      }
+    },
+    "transition": {
+      "screenSummary": {
+        "playArea": "A graph shows a measured quantity against temperature, one curve for each lattice size. Beside a small picture of the lattice being simulated, a table lists where the susceptibility and heat capacity peaked.",
+        "controlArea": "Controls choose the lattice size and the quantity shown, run a temperature sweep and clear the data. You can then enter an estimate of the transition temperature with its uncertainty, check it and show the exact result.",
+        "interactionHint": "Run sweeps for several lattice sizes, repeat them, and use the peaks to estimate the transition temperature of an infinite lattice."
+      },
+      "idleDetailsPattern": "{{count}} sweeps completed. {{peaks}}",
+      "runningDetailsPattern": "A sweep of the {{size}} by {{size}} lattice is running. {{count}} sweeps completed.",
+      "peakPattern": "For size {{size}}, the susceptibility peaked at {{susceptibility}} and the heat capacity at {{heatCapacity}} J over k.",
+      "controls": {
+        "quantityGroup": "Quantity shown",
+        "quantityHelp": "Chooses what the graph shows against temperature.",
+        "scalePeaksHelp": "Divides each susceptibility or heat capacity curve by its highest point, so that small lattices stay visible.",
+        "sizeHelp": "Sets the lattice size for the next sweep.",
+        "runSweepHelp": "Measures the lattice at 33 temperatures from 3.2 down to 1.6 J over k. At most 10 sweeps are kept for each size.",
+        "stopSweepHelp": "Stops the sweep and discards it.",
+        "clearDataHelp": "Removes every sweep from the graph and the table.",
+        "estimateHelp": "Sets your estimate of the transition temperature, in J over k.",
+        "uncertaintyHelp": "Sets the half width of the band around your estimate, in J over k.",
+        "checkHelp": "Tells you whether the exact transition temperature lies inside your band. Available after a completed sweep.",
+        "showExactHelp": "Shows the exact result for an infinite lattice. Available after you check an estimate.",
+        "resetAllHelp": "Removes the data and returns every setting to its starting state."
+      },
+      "responses": {
+        "startedPattern": "Sweep of the {{size}} by {{size}} lattice started.",
+        "stopped": "Sweep stopped and discarded.",
+        "completedPattern": "Sweep complete. For size {{size}}, susceptibility peaked at {{susceptibility}} and heat capacity at {{heatCapacity}} J over k.",
+        "cleared": "Data cleared.",
+        "resetAll": "Data and settings reset."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }
