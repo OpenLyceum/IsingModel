@@ -46,8 +46,8 @@ export const NEIGHBORS_INITIAL_SELECTION = 14;
 
 // ── Domains ──────────────────────────────────────────────────────────────────
 
-export const DOMAINS_SIZES = [32, 64, 128] as const;
-export const DOMAINS_SIZE_DEFAULT = 64;
+export const DOMAINS_SIZES = [32, 64, 128, 256, 384, 512] as const;
+export const DOMAINS_SIZE_DEFAULT = 128;
 export const DOMAINS_TEMPERATURE_RANGE = new Range(0.5, 5);
 export const DOMAINS_TEMPERATURE_DEFAULT = 1.5;
 /** Temperature step of every temperature slider. */
@@ -58,6 +58,8 @@ export const SWEEPS_PER_SECOND_NORMAL = 30;
 export const SWEEPS_PER_SECOND_FAST = 240;
 /** Most sweeps made in one animation frame, so a slow frame cannot snowball. */
 export const MAX_SWEEPS_PER_FRAME = 8;
+/** Most attempted flips in one animation frame on Domains, though at least one sweep is always made. */
+export const DOMAINS_FLIPS_PER_FRAME = 300_000;
 /** Sweeps between points of the graph. */
 export const HISTORY_INTERVAL = 2;
 /** Sweeps shown on the graph. */

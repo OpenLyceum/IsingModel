@@ -21,6 +21,9 @@ describe("DomainsModel", () => {
     model.timer.timeSpeedProperty.value = TimeSpeed.FAST;
     model.step(2);
     expect(model.timer.timeProperty.value).toBe(8);
+    model.sizeProperty.value = 512;
+    model.step(2);
+    expect(model.timer.timeProperty.value).toBe(1);
   });
 
   it("averages |m| only after enough sweeps at one temperature", () => {
@@ -79,7 +82,7 @@ describe("DomainsModel", () => {
   it("replays the same session after reset", () => {
     const model = new DomainsModel();
     const initial = [...model.lattice.spins];
-    model.sizeProperty.value = 128;
+    model.sizeProperty.value = 256;
     model.takeSnapshot();
     model.makeSweeps(3);
     model.reset();

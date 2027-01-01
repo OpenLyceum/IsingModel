@@ -48,9 +48,10 @@ not apply the Metropolis rule.
 
 ## Domains
 
-The lattice has 32, 64 (default) or 128 spins per side. In each sweep, N spins are chosen at random
+The lattice has 32, 64, 128 (default), 256, 384 or 512 spins per side. In each sweep, N spins are chosen at random
 one after another and each is flipped with the Metropolis probability. The sim runs 4, 30 or 240
-sweeps per second, as far as the computer keeps up (at most 8 sweeps per frame). Temperature runs
+sweeps per second, as far as the computer keeps up (at most 8 sweeps per
+frame, falling to 4, 2 and 1 for the three largest sizes, so Fast is about 60 sweeps per second at 512). Temperature runs
 from 0.5 to 5 J/k.
 
 - **Random Spins** is the state of an infinitely hot lattice, and **All Spins Up** is one of the two
@@ -62,8 +63,10 @@ from 0.5 to 5 J/k.
   straight boundaries that wrap around the lattice. This is a real feature of the model. Such a
   boundary costs energy, but no single flip on it lowers the energy, so it can last a very long
   time. Growing domains need a number of sweeps that grows as
-  L², so the sim says so only when T < 2 J/k and |m| is still below 0.8 after L² sweeps (4096 on the
-  default lattice).
+  L², so the sim says so only when T < 2 J/k and |m| is still below 0.8 after L² sweeps (16,384 on the
+  default lattice). The largest lattices therefore keep their domains for as long as anyone is likely
+  to watch. Use them to see large-scale patterns and smaller fluctuations of |m|, and a small lattice
+  to see complete ordering.
 - |m| is plotted because a finite lattice can reverse its magnetization, and then the average of m
   itself is zero at every temperature.
 

@@ -16,6 +16,7 @@ import { SpinRandom } from "../../common/model/SpinRandom.js";
 import { TimeModel } from "../../common/TimeModel.js";
 import {
   AVERAGING_WINDOW,
+  DOMAINS_FLIPS_PER_FRAME,
   DOMAINS_SEED,
   DOMAINS_SIZE_DEFAULT,
   DOMAINS_TEMPERATURE_DEFAULT,
@@ -109,7 +110,8 @@ export class DomainsModel implements TModel {
 
   public step(dt: number): void {
     this.pendingSweeps += this.timer.scaledDt(dt);
-    const sweeps = Math.min(Math.floor(this.pendingSweeps), MAX_SWEEPS_PER_FRAME);
+    const affordable = Math.max(1, Math.floor(DOMAINS_FLIPS_PER_FRAME / this.lattice.siteCount));
+    const sweeps = Math.min(Math.floor(this.pendingSweeps), MAX_SWEEPS_PER_FRAME, affordable);
     // Keep only the fraction: sweeps a slow frame could not make are dropped.
     this.pendingSweeps %= 1;
     if (sweeps > 0) {

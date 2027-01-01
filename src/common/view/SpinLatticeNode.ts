@@ -52,7 +52,8 @@ class SpinCanvas extends CanvasNode {
       image.data[4 * site + 3] = OPAQUE;
     }
     bitmapContext.putImageData(image, 0, 0);
-    context.imageSmoothingEnabled = false;
+    // Cells stay sharp when enlarged; when several spins share a pixel, averaging avoids moiré patterns.
+    context.imageSmoothingEnabled = size > this.sideLength;
     context.drawImage(bitmap, 0, 0, this.sideLength, this.sideLength);
   }
 }

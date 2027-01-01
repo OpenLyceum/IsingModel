@@ -23,6 +23,9 @@ import { FLAT_RECTANGULAR_BUTTON_OPTIONS } from "../IsingModelButtonOptions.js";
 /** Width available to content inside a control panel. */
 const PANEL_CONTENT_WIDTH = CONTROL_PANEL_WIDTH - 24;
 
+/** Rows with more buttons than this use tighter margins to fit the panel. */
+const COMPACT_ROW_THRESHOLD = 4;
+
 export type NumberControlSpec = {
   title: TReadOnlyProperty<string>;
   property: Property<number>;
@@ -138,6 +141,7 @@ export function createValueButtonRow(
   title: TReadOnlyProperty<string>,
   helpText: TReadOnlyProperty<string>,
 ): VBox {
+  const compact = values.length > COMPACT_ROW_THRESHOLD;
   const items: RectangularRadioButtonGroupItem<number>[] = values.map((value) => ({
     value,
     createNode: () =>
@@ -146,10 +150,10 @@ export function createValueButtonRow(
   }));
   const group = new RectangularRadioButtonGroup(property, items, {
     orientation: "horizontal",
-    spacing: 6,
+    spacing: compact ? 4 : 6,
     radioButtonOptions: {
       baseColor: IsingModelColors.controlSurfaceColorProperty,
-      xMargin: 9,
+      xMargin: compact ? 5 : 9,
       yMargin: 4,
       buttonAppearanceStrategyOptions: {
         selectedStroke: IsingModelColors.accentColorProperty,

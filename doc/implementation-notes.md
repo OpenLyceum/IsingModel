@@ -32,7 +32,8 @@ src/
 - **Uncertainty from repeated sweeps.** Updates within a sweep are correlated, so the error bars and
   the peak ranges compare independent sweeps.
 - **Fixed work per frame.** `TransitionModel.step` ignores dt. A sweep takes about 100 frames for
-  L = 8 or 16, 270 for 32 and 1100 for 64. Domains caps itself at 8 sweeps per frame and drops the rest.
+  L = 8 or 16, 270 for 32 and 1100 for 64. Domains
+  caps itself at 8 sweeps or about 300,000 attempted flips per frame, whichever is less, and drops the rest.
 - **Own random generator.** A sweep of the 64 × 64 lattice draws hundreds of millions of numbers, so
   `SpinRandom` implements sfc32 in a few integer operations.
 - **Bitmap lattice.** `SpinLatticeNode` writes one pixel per spin and scales the bitmap without
