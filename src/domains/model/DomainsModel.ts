@@ -73,6 +73,8 @@ export class DomainsModel implements TModel {
   private readonly random = new SpinRandom(DOMAINS_SEED);
   /** Fraction of a sweep owed from earlier frames. */
   private pendingSweeps = 0;
+  /** Attempts already made in a sweep that is spread over several frames. */
+  private attemptsMade = 0;
 
   public constructor() {
     this.currentLattice.randomize(this.random);
@@ -109,8 +111,18 @@ export class DomainsModel implements TModel {
   }
 
   public step(dt: number): void {
+    if (!this.timer.isPlayingProperty.value) {
+      return;
+    }
     this.pendingSweeps += this.timer.scaledDt(dt);
-    const affordable = Math.max(1, Math.floor(DOMAINS_FLIPS_PER_FRAME / this.lattice.siteCount));
+    const { siteCount } = this.lattice;
+    if (siteCount > DOMAINS_FLIPS_PER_FRAME) {
+      if (this.attemptsMade > 0 || this.pendingSweeps >= 1) {
+        this.makePartOfSweep();
+      }
+      return;
+    }
+    const affordable = Math.floor(DOMAINS_FLIPS_PER_FRAME / siteCount);
     const sweeps = Math.min(Math.floor(this.pendingSweeps), MAX_SWEEPS_PER_FRAME, affordable);
     // Keep only the fraction: sweeps a slow frame could not make are dropped.
     this.pendingSweeps %= 1;
@@ -119,17 +131,43 @@ export class DomainsModel implements TModel {
     }
   }
 
-  /** Make whole sweeps whether or not the sim is playing. */
+  /** Make whole sweeps whether or not the sim is playing. The first completes any sweep left unfinished. */
   public makeSweeps(count: number): void {
     for (let i = 0; i < count; i++) {
-      this.lattice.metropolisSweep(this.temperatureProperty.value, this.random);
-      this.timer.advance(1);
-      if (this.timer.timeProperty.value % HISTORY_INTERVAL === 0) {
-        this.recordHistory();
-      }
+      this.lattice.metropolisAttempts(
+        this.temperatureProperty.value,
+        this.random,
+        this.lattice.siteCount - this.attemptsMade,
+      );
+      this.finishSweep();
     }
     this.sweepsAtTemperatureProperty.value += count;
     this.latticeChangedEmitter.emit();
+  }
+
+  /** One frame's share of a sweep that is too large for a single frame. */
+  private makePartOfSweep(): void {
+    if (this.attemptsMade === 0) {
+      this.pendingSweeps %= 1;
+    }
+    const { siteCount } = this.lattice;
+    const attempts = Math.min(DOMAINS_FLIPS_PER_FRAME, siteCount - this.attemptsMade);
+    this.lattice.metropolisAttempts(this.temperatureProperty.value, this.random, attempts);
+    this.attemptsMade += attempts;
+    if (this.attemptsMade === siteCount) {
+      this.finishSweep();
+      this.sweepsAtTemperatureProperty.value++;
+    }
+    this.latticeChangedEmitter.emit();
+  }
+
+  /** Count a completed sweep and record it on the graph. */
+  private finishSweep(): void {
+    this.attemptsMade = 0;
+    this.timer.advance(1);
+    if (this.timer.timeProperty.value % HISTORY_INTERVAL === 0) {
+      this.recordHistory();
+    }
   }
 
   /** Start again from random spins (very hot) or from every spin up (very cold). */
@@ -140,6 +178,7 @@ export class DomainsModel implements TModel {
       this.lattice.align();
     }
     this.pendingSweeps = 0;
+    this.attemptsMade = 0;
     this.history.length = 0;
     this.timer.timeProperty.reset();
     this.recordHistory();

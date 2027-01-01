@@ -48,10 +48,11 @@ not apply the Metropolis rule.
 
 ## Domains
 
-The lattice has 32, 64, 128 (default), 256, 384 or 512 spins per side. In each sweep, N spins are chosen at random
+The lattice has 32, 64, 128 (default), 256, 512 or 1024 spins per side. In each sweep, N spins are chosen at random
 one after another and each is flipped with the Metropolis probability. The sim runs 4, 30 or 240
 sweeps per second, as far as the computer keeps up (at most 8 sweeps per
-frame, falling to 4, 2 and 1 for the three largest sizes, so Fast is about 60 sweeps per second at 512). Temperature runs
+frame, 5 at 256 and 1 at 512; a sweep of the 1024 lattice takes 3 frames, so that size runs at no
+more than about 20 sweeps per second). Temperature runs
 from 0.5 to 5 J/k.
 
 - **Random Spins** is the state of an infinitely hot lattice, and **All Spins Up** is one of the two

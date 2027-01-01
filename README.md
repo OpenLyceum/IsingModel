@@ -7,7 +7,7 @@ Flip spins on a square lattice, watch magnetic domains grow as it cools, and est
 ## Features
 
 - **Neighbors** — pick a spin on a 6 × 6 lattice, predict the energy change of flipping it from its four bonds, and see how likely a heat bath is to accept the flip
-- **Domains** — heat and cool a lattice of up to 512 × 512 spins, watch domains grow or dissolve, and compare snapshots and the average magnetization
+- **Domains** — heat and cool a lattice of up to 1024 × 1024 spins, watch domains grow or dissolve, and compare snapshots and the average magnetization
 - **Transition** — run repeated temperature sweeps for four lattice sizes, then use the peaks in susceptibility and heat capacity to estimate the transition temperature and its uncertainty
 - English, Spanish, and French localization via `StringManager`
 - Default and projector color profiles

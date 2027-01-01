@@ -26,6 +26,24 @@ describe("DomainsModel", () => {
     expect(model.timer.timeProperty.value).toBe(1);
   });
 
+  it("spreads the largest sweep over several frames and completes it on a step", () => {
+    const model = new DomainsModel();
+    model.sizeProperty.value = 1024;
+    model.timer.isPlayingProperty.value = true;
+    model.step(1);
+    model.step(1);
+    expect(model.timer.timeProperty.value).toBe(0);
+    model.step(1);
+    expect(model.timer.timeProperty.value).toBe(1);
+    expect(model.sweepsAtTemperatureProperty.value).toBe(1);
+    model.step(1);
+    model.timer.isPlayingProperty.value = false;
+    model.step(1);
+    expect(model.timer.timeProperty.value).toBe(1);
+    model.makeSweeps(1);
+    expect(model.timer.timeProperty.value).toBe(2);
+  });
+
   it("averages |m| only after enough sweeps at one temperature", () => {
     const model = new DomainsModel();
     model.sizeProperty.value = 32;

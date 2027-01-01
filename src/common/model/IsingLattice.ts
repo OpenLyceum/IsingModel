@@ -109,13 +109,18 @@ export class IsingLattice {
 
   /** One sweep: as many attempts as there are spins, each on a spin chosen at random. */
   public metropolisSweep(temperature: number, random: SpinRandom): void {
+    this.metropolisAttempts(temperature, random, this.siteCount);
+  }
+
+  /** Any number of Metropolis attempts, so that a long sweep can be made in parts. */
+  public metropolisAttempts(temperature: number, random: SpinRandom, attempts: number): void {
     const { spins, size, siteCount } = this;
     const lastRow = siteCount - size;
     const accept4 = Math.exp(-4 / temperature);
     const accept8 = Math.exp(-8 / temperature);
     let energy = this.totalEnergy;
     let sum = this.spinSum;
-    for (let attempt = 0; attempt < siteCount; attempt++) {
+    for (let attempt = 0; attempt < attempts; attempt++) {
       const site = random.nextIndex(siteCount);
       const column = site % size;
       const spin = spins[site] as number;
