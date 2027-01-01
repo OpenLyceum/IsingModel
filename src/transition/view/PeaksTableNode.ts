@@ -52,7 +52,7 @@ export class PeaksTableNode extends VBox {
     texts.push(heading);
     const grid = new GridBox({
       xSpacing: 12,
-      ySpacing: 7,
+      ySpacing: 3,
       xAlign: "left",
       rows: [
         [
@@ -69,7 +69,7 @@ export class PeaksTableNode extends VBox {
         ]),
       ],
     });
-    super({ align: "left", spacing: 8, children: [heading, grid] });
+    super({ align: "left", spacing: 5, children: [heading, grid] });
 
     const update = () => {
       for (const { size, name, count, susceptibility, heatCapacity } of rows) {

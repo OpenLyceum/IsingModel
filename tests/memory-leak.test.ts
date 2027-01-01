@@ -19,7 +19,7 @@ import { DomainsModel } from "../src/domains/model/DomainsModel.js";
 import { MagnetizationGraphNode } from "../src/domains/view/MagnetizationGraphNode.js";
 import { SnapshotNode, SnapshotStripNode } from "../src/domains/view/SnapshotStripNode.js";
 import { NeighborsModel } from "../src/neighbors/model/NeighborsModel.js";
-import { NeighborsLatticeNode } from "../src/neighbors/view/NeighborsLatticeNode.js";
+import { LatticePicture, NeighborsLatticeNode } from "../src/neighbors/view/NeighborsLatticeNode.js";
 import { TransitionModel } from "../src/transition/model/TransitionModel.js";
 import { PeaksTableNode } from "../src/transition/view/PeaksTableNode.js";
 import { SweepGraphNode } from "../src/transition/view/SweepGraphNode.js";
@@ -44,6 +44,7 @@ describeDisposalLeaks([
     create: () =>
       new GraphFrameNode({ width: 300, height: 200, xAxis: axis, yAxis: axis, xTitle: label, yTitle: label }),
   },
+  { name: "LatticePicture", create: () => new LatticePicture(6, 300) },
   { name: "NeighborsLatticeNode", create: () => new NeighborsLatticeNode(neighborsModel, 300) },
   { name: "MagnetizationGraphNode", create: () => new MagnetizationGraphNode(domainsModel, 300, 200) },
   { name: "SnapshotNode", create: () => new SnapshotNode(snapshot, 90) },

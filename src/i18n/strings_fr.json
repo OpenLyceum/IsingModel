@@ -65,7 +65,7 @@
     "stopSweep": "Arrêter",
     "clearData": "Effacer",
     "idleStatus": "Lancez un parcours du chaud au froid. Répétez-le pour voir à quel point le résultat varie.",
-    "runningPattern": "{{size}} × {{size}} à {{temperature}} J/k",
+    "runningPattern": "{{size}} × {{size}} à {{temperature}} J/k : {{percent}} %",
     "tableHeading": "Températures des pics (J/k)",
     "sizeHeader": "Taille",
     "sweepsHeader": "Parcours",
@@ -93,11 +93,11 @@
     },
     "neighbors": {
       "screenSummary": {
-        "playArea": "Un réseau de 6 sur 6 spins, chacun orienté vers le haut ou vers le bas. Un spin est sélectionné et ses quatre liaisons sont tracées. Le réseau se referme sur lui-même à ses bords.",
-        "controlArea": "Les commandes enregistrent une prédiction du changement d’énergie si le spin sélectionné est renversé, la vérifient, renversent le spin, tirent de nouveaux spins au hasard et règlent la température de la règle de Metropolis.",
+        "playArea": "Un réseau carré de spins, chacun orienté vers le haut ou vers le bas. Un spin est sélectionné et ses quatre liaisons sont tracées. Le réseau se referme sur lui-même à ses bords.",
+        "controlArea": "Les commandes enregistrent une prédiction du changement d’énergie si le spin sélectionné est renversé, la vérifient, renversent le spin, règlent la taille du réseau, tirent de nouveaux spins au hasard et règlent la température de la règle de Metropolis.",
         "interactionHint": "Sélectionnez un spin avec les flèches, comptez les voisins alignés avec lui, puis prédisez le changement d’énergie."
       },
-      "currentDetailsPattern": "Le spin sélectionné est à la ligne {{row}}, colonne {{column}}, orienté {{spin}}. Au-dessus : {{above}} ; à droite : {{right}} ; au-dessous : {{below}} ; à gauche : {{left}}. Énergie totale {{energy}} J, aimantation {{magnetization}}.",
+      "currentDetailsPattern": "Réseau de {{size}} sur {{size}}. Le spin sélectionné est à la ligne {{row}}, colonne {{column}}, orienté {{spin}}. Au-dessus : {{above}} ; à droite : {{right}} ; au-dessous : {{below}} ; à gauche : {{left}}. Énergie totale {{energy}} J, aimantation {{magnetization}}.",
       "controls": {
         "lattice": "Réseau de spins",
         "latticeHelp": "Utilisez les flèches pour sélectionner un spin. Au-delà d’un bord, la sélection passe au côté opposé.",
@@ -107,7 +107,8 @@
         "flipHelp": "Renverse le spin sélectionné et commence une nouvelle prédiction.",
         "newSpinsHelp": "Oriente chaque spin vers le haut ou vers le bas au hasard.",
         "temperatureHelp": "Règle la température utilisée pour la probabilité que la règle de Metropolis accepte le renversement.",
-        "resetAllHelp": "Ramène le réseau, la prédiction et le score à leur état initial."
+        "resetAllHelp": "Ramène le réseau, la prédiction et le score à leur état initial.",
+        "sizeHelp": "Règle le nombre de spins par côté. Le changer tire de nouveaux spins au hasard."
       },
       "responses": {
         "selectedPattern": "Ligne {{row}}, colonne {{column}}, {{spin}}. Au-dessus : {{above}} ; à droite : {{right}} ; au-dessous : {{below}} ; à gauche : {{left}}.",
@@ -154,7 +155,7 @@
         "quantityHelp": "Choisit ce que le graphique montre en fonction de la température.",
         "scalePeaksHelp": "Divise chaque courbe de susceptibilité ou de capacité thermique par son maximum, pour que les petits réseaux restent visibles.",
         "sizeHelp": "Règle la taille du réseau pour le prochain parcours.",
-        "runSweepHelp": "Mesure le réseau à 33 températures, de 3,2 à 1,6 J sur k. Au plus 10 parcours sont gardés par taille.",
+        "runSweepHelp": "Mesure les réseaux d’au plus 64 spins par côté à 33 températures, de 3,2 à 1,6 J sur k, et les plus grands à 31 températures, de 2,45 à 2,15. Les plus grands prennent des minutes. Au plus 10 parcours sont gardés par taille.",
         "stopSweepHelp": "Arrête le parcours et l’abandonne.",
         "clearDataHelp": "Retire tous les parcours du graphique et du tableau.",
         "estimateHelp": "Règle votre estimation de la température de transition, en J sur k.",

@@ -46,6 +46,24 @@ describe("NeighborsModel", () => {
     expect(model.acceptanceProbability).toBe(1);
   });
 
+  it("starts over with a lattice of the chosen size", () => {
+    const model = new NeighborsModel();
+    model.predictionProperty.value = 0;
+    model.check();
+    for (const [size, selection] of [
+      [16, 119],
+      [8, 27],
+    ] as const) {
+      model.sizeProperty.value = size;
+      expect(model.lattice.size).toBe(size);
+      expect(model.selectedSiteProperty.value).toBe(selection);
+      expect(model.checkedProperty.value).toBe(false);
+    }
+    expect(model.checkedCountProperty.value).toBe(1);
+    model.reset();
+    expect(model.lattice.size).toBe(6);
+  });
+
   it("wraps the selection and restores everything on reset", () => {
     const model = new NeighborsModel();
     const spins = [...model.lattice.spins];
@@ -53,6 +71,7 @@ describe("NeighborsModel", () => {
     model.moveSelection(-1, -1);
     expect(model.selectedSiteProperty.value).toBe(35);
     model.flip();
+    model.sizeProperty.value = 12;
     model.randomizeSpins();
     model.temperatureProperty.value = 1;
     model.reset();

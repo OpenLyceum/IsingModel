@@ -16,7 +16,7 @@ import {
   ESTIMATE_RANGE,
   MAX_SWEEPS_PER_SIZE,
   MAX_UPDATES_PER_FRAME,
-  SPIN_FLIPS_PER_FRAME,
+  SPIN_VISITS_PER_FRAME,
   TIGHT_UNCERTAINTY,
   TRANSITION_SEED,
   TRANSITION_SIZE_DEFAULT,
@@ -136,17 +136,14 @@ export class TransitionModel implements TModel {
     if (!sweep) {
       return;
     }
-    const updates = Math.min(
-      MAX_UPDATES_PER_FRAME,
-      Math.max(1, Math.floor(SPIN_FLIPS_PER_FRAME / sweep.lattice.siteCount)),
-    );
-    let added = false;
-    for (let i = 0; i < updates && !sweep.isComplete; i++) {
-      added = sweep.update() || added;
+    const pointsBefore = sweep.points.length;
+    let visited = 0;
+    for (let i = 0; i < MAX_UPDATES_PER_FRAME && visited < SPIN_VISITS_PER_FRAME && !sweep.isComplete; i++) {
+      visited += sweep.update();
     }
     if (sweep.isComplete) {
       this.finishSweep(sweep);
-    } else if (added) {
+    } else if (sweep.points.length > pointsBefore) {
       this.dataChangedEmitter.emit();
     }
     this.latticeChangedEmitter.emit();

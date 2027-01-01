@@ -13,8 +13,9 @@ import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/IsingModelButtonOptions.js";
 import { createPushButton } from "../../common/view/createPushButton.js";
 import { formatNumber, formatSpoken } from "../../common/view/formatNumber.js";
+import { createValueButtonRow } from "../../common/view/IsingControls.js";
 import IsingModelColors from "../../IsingModelColors.js";
-import { FONTS, SCREEN_VIEW_MARGIN } from "../../IsingModelConstants.js";
+import { FONTS, NEIGHBORS_SIZES, SCREEN_VIEW_MARGIN } from "../../IsingModelConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { NeighborsModel } from "../model/NeighborsModel.js";
 import { NeighborsControlPanel } from "./NeighborsControlPanel.js";
@@ -112,8 +113,27 @@ export class NeighborsScreenView extends ScreenView {
       bottom: this.layoutBounds.maxY - SCREEN_VIEW_MARGIN,
     });
     newSpinsButton.centerY = resetAllButton.centerY;
+    const sizeRow = createValueButtonRow(
+      model.sizeProperty,
+      NEIGHBORS_SIZES,
+      StringManager.getInstance().getCommonStrings().latticeSizeStringProperty,
+      a11y.controls.sizeHelpStringProperty,
+    );
+    sizeRow.left = controlPanel.left;
+    sizeRow.bottom = newSpinsButton.top - 14;
 
-    this.children = [...this.children, background, latticeNode, readouts, controlPanel, newSpinsButton, resetAllButton];
-    this.addChild(new Node({ pdomOrder: [latticeNode, ...controlPanel.focusOrder, newSpinsButton, resetAllButton] }));
+    this.children = [
+      ...this.children,
+      background,
+      latticeNode,
+      readouts,
+      controlPanel,
+      sizeRow,
+      newSpinsButton,
+      resetAllButton,
+    ];
+    this.addChild(
+      new Node({ pdomOrder: [latticeNode, ...controlPanel.focusOrder, sizeRow, newSpinsButton, resetAllButton] }),
+    );
   }
 }

@@ -8,7 +8,7 @@
 import { StringManager } from "../../i18n/StringManager.js";
 import type { NeighborsModel } from "../model/NeighborsModel.js";
 
-/** Values for the {{row}}, {{column}}, {{spin}} and neighbor placeholders. */
+/** Values for the {{size}}, {{row}}, {{column}}, {{spin}} and neighbor placeholders. */
 export function describeSelection(model: NeighborsModel) {
   const common = StringManager.getInstance().getCommonA11yStrings();
   const { lattice } = model;
@@ -17,6 +17,7 @@ export function describeSelection(model: NeighborsModel) {
     lattice.spins[index] === 1 ? common.upStringProperty.value : common.downStringProperty.value;
   const [above, right, below, left] = lattice.neighborsOf(site);
   return {
+    size: lattice.size,
     row: Math.floor(site / lattice.size) + 1,
     column: (site % lattice.size) + 1,
     spin: word(site),

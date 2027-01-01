@@ -88,6 +88,7 @@ export class TransitionScreenView extends ScreenView {
         ? StringUtils.fillIn(strings.runningPatternStringProperty, {
             size: sweep.size,
             temperature: toFixed(sweep.temperature, 2),
+            percent: Math.floor(100 * sweep.progress),
           })
         : describeVerdict(verdict) || strings.idleStatusStringProperty.value;
     };

@@ -35,14 +35,13 @@ export const FONTS = {
 // ── Neighbors ────────────────────────────────────────────────────────────────
 
 /** Spins along each side of the hand-flipped lattice. */
-export const NEIGHBORS_LATTICE_SIZE = 6;
+export const NEIGHBORS_SIZES = [6, 8, 12, 16] as const;
+export const NEIGHBORS_SIZE_DEFAULT = 6;
 /** Energy changes a single flip can make, in units of J. */
 export const FLIP_ENERGY_CHANGES = [-8, -4, 0, 4, 8] as const;
 export const NEIGHBORS_TEMPERATURE_RANGE = new Range(0.5, 5);
 export const NEIGHBORS_TEMPERATURE_DEFAULT = 2.5;
 export const NEIGHBORS_SEED = 1925;
-/** The spin selected at the start: third row, third column. */
-export const NEIGHBORS_INITIAL_SELECTION = 14;
 
 // ── Domains ──────────────────────────────────────────────────────────────────
 
@@ -77,16 +76,27 @@ export const DOMAINS_SEED = 1944;
 
 // ── Transition ───────────────────────────────────────────────────────────────
 
-export const TRANSITION_SIZES = [8, 16, 32, 64] as const;
+export const TRANSITION_SIZES = [8, 16, 32, 64, 128, 256, 512] as const;
 export type TransitionSize = (typeof TRANSITION_SIZES)[number];
 export const TRANSITION_SIZE_DEFAULT: TransitionSize = 8;
-/** Temperatures visited by a sweep, hot to cold. */
+/** Temperatures shown on the graph, and visited by sweeps of the smaller lattices. */
 export const TRANSITION_TEMPERATURE_RANGE = new Range(1.6, 3.2);
+export const WIDE_SWEEP = { range: TRANSITION_TEMPERATURE_RANGE, step: TEMPERATURE_STEP } as const;
+/** Large lattices have peaks too narrow for the wide sweep's steps, so they cover less range more finely. */
+export const NARROW_SWEEP = { range: new Range(2.15, 2.45), step: 0.01 } as const;
+/** Smallest lattice that uses the narrow sweep. */
+export const NARROW_SWEEP_MIN_SIZE = 128;
 /** Updates discarded after each temperature change, and updates then measured. */
 export const EQUILIBRATION_UPDATES = 200;
 export const MEASUREMENT_UPDATES = 1000;
-/** Most attempted spin flips per animation frame. */
-export const SPIN_FLIPS_PER_FRAME = 150_000;
+/** The same for the 256 and 512 lattices, whose updates take much longer. */
+export const LARGE_LATTICE_MIN_SIZE = 256;
+export const LARGE_EQUILIBRATION_UPDATES = 100;
+export const LARGE_MEASUREMENT_UPDATES = 300;
+/** Share of the lattice that the cluster flips of one update turn over, on average. */
+export const CLUSTER_FRACTION = 0.5;
+/** Work per animation frame, counted as spins visited. */
+export const SPIN_VISITS_PER_FRAME = 350_000;
 /** Most updates per animation frame, so small lattices can still be watched. */
 export const MAX_UPDATES_PER_FRAME = 400;
 export const MAX_SWEEPS_PER_SIZE = 10;

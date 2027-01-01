@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { spontaneousMagnetization } from "../../../src/common/model/ExactIsing.js";
 import type { TransitionSize } from "../../../src/IsingModelConstants.js";
-import { SWEEP_TEMPERATURES } from "../../../src/transition/model/TemperatureSweep.js";
+import { sweepTemperatures } from "../../../src/transition/model/TemperatureSweep.js";
 import { TransitionModel } from "../../../src/transition/model/TransitionModel.js";
 
 function runSweep(model: TransitionModel, size: TransitionSize): void {
@@ -14,9 +14,14 @@ function runSweep(model: TransitionModel, size: TransitionSize): void {
 
 describe("TransitionModel", () => {
   it("visits every temperature once, hot to cold", () => {
-    expect(SWEEP_TEMPERATURES).toHaveLength(33);
-    expect(SWEEP_TEMPERATURES[0]).toBe(3.2);
-    expect(SWEEP_TEMPERATURES.at(-1)).toBeCloseTo(1.6, 12);
+    const wide = sweepTemperatures(64);
+    expect(wide).toHaveLength(33);
+    expect(wide[0]).toBe(3.2);
+    expect(wide.at(-1)).toBeCloseTo(1.6, 12);
+    const narrow = sweepTemperatures(128);
+    expect(narrow).toHaveLength(31);
+    expect(narrow[0]).toBe(2.45);
+    expect(narrow.at(-1)).toBeCloseTo(2.15, 12);
   });
 
   it("finds a taller susceptibility peak nearer the transition on a larger lattice", () => {
@@ -49,6 +54,17 @@ describe("TransitionModel", () => {
     model.cancelSweep();
     expect(model.completedCountProperty.value).toBe(1);
     expect(model.curveFor(8, "heatCapacity").every((point) => point.standardError === null)).toBe(true);
+  });
+
+  it("reports progress through a large sweep", () => {
+    const model = new TransitionModel();
+    model.sizeProperty.value = 512;
+    model.startSweep();
+    const sweep = model.currentSweep;
+    expect(sweep?.progress).toBe(0);
+    model.step(1 / 60);
+    expect(sweep?.progress).toBeGreaterThan(0);
+    expect(sweep?.progress).toBeLessThan(0.001);
   });
 
   it("judges the estimate by its band and forgets the verdict when it changes", () => {

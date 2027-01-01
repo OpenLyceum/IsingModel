@@ -180,6 +180,24 @@ const IsingModelColors = {
     projector: "#ad1457",
   }),
 
+  /** Curve for the 128 × 128 lattice. */
+  size128ColorProperty: new ProfileColorProperty(IsingModelNamespace, "size128", {
+    default: "#ff6e6e",
+    projector: "#b71c1c",
+  }),
+
+  /** Curve for the 256 × 256 lattice. */
+  size256ColorProperty: new ProfileColorProperty(IsingModelNamespace, "size256", {
+    default: "#4dd0b1",
+    projector: "#00695c",
+  }),
+
+  /** Curve for the 512 × 512 lattice. */
+  size512ColorProperty: new ProfileColorProperty(IsingModelNamespace, "size512", {
+    default: "#fff59d",
+    projector: "#5d4037",
+  }),
+
   /** Band covering the student's estimate and its uncertainty. */
   estimateBandColorProperty: new ProfileColorProperty(IsingModelNamespace, "estimateBand", {
     default: "rgba(255,255,255,0.18)",

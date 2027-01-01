@@ -65,7 +65,7 @@
     "stopSweep": "Detener",
     "clearData": "Borrar",
     "idleStatus": "Inicia un recorrido de caliente a frío. Repítelo para ver cuánto varía el resultado.",
-    "runningPattern": "{{size}} × {{size}} a {{temperature}} J/k",
+    "runningPattern": "{{size}} × {{size}} a {{temperature}} J/k: {{percent}} %",
     "tableHeading": "Temperaturas de los picos (J/k)",
     "sizeHeader": "Tamaño",
     "sweepsHeader": "Recorridos",
@@ -93,11 +93,11 @@
     },
     "neighbors": {
       "screenSummary": {
-        "playArea": "Una red de 6 por 6 espines, cada uno orientado hacia arriba o hacia abajo. Hay un espín seleccionado y se dibujan sus cuatro enlaces. La red se cierra sobre sí misma en los bordes.",
-        "controlArea": "Los controles registran una predicción del cambio de energía al invertir el espín seleccionado, la comprueban, invierten el espín, generan nuevos espines al azar y ajustan la temperatura de la regla de Metropolis.",
+        "playArea": "Una red cuadrada de espines, cada uno orientado hacia arriba o hacia abajo. Hay un espín seleccionado y se dibujan sus cuatro enlaces. La red se cierra sobre sí misma en los bordes.",
+        "controlArea": "Los controles registran una predicción del cambio de energía al invertir el espín seleccionado, la comprueban, invierten el espín, ajustan el tamaño de la red, generan nuevos espines al azar y ajustan la temperatura de la regla de Metropolis.",
         "interactionHint": "Selecciona un espín con las flechas, cuenta cuántos vecinos están alineados con él y predice el cambio de energía."
       },
-      "currentDetailsPattern": "El espín seleccionado está en la fila {{row}}, columna {{column}}, orientado {{spin}}. Encima: {{above}}; a la derecha: {{right}}; debajo: {{below}}; a la izquierda: {{left}}. Energía total {{energy}} J, magnetización {{magnetization}}.",
+      "currentDetailsPattern": "Red de {{size}} por {{size}}. El espín seleccionado está en la fila {{row}}, columna {{column}}, orientado {{spin}}. Encima: {{above}}; a la derecha: {{right}}; debajo: {{below}}; a la izquierda: {{left}}. Energía total {{energy}} J, magnetización {{magnetization}}.",
       "controls": {
         "lattice": "Red de espines",
         "latticeHelp": "Usa las flechas para seleccionar un espín. Más allá de un borde, la selección pasa al lado opuesto.",
@@ -107,7 +107,8 @@
         "flipHelp": "Invierte el espín seleccionado y empieza una nueva predicción.",
         "newSpinsHelp": "Orienta cada espín hacia arriba o hacia abajo al azar.",
         "temperatureHelp": "Ajusta la temperatura usada para la probabilidad de que la regla de Metropolis acepte la inversión.",
-        "resetAllHelp": "Devuelve la red, la predicción y la puntuación a su estado inicial."
+        "resetAllHelp": "Devuelve la red, la predicción y la puntuación a su estado inicial.",
+        "sizeHelp": "Ajusta el número de espines por lado. Al cambiarlo se generan nuevos espines al azar."
       },
       "responses": {
         "selectedPattern": "Fila {{row}}, columna {{column}}, {{spin}}. Encima: {{above}}; a la derecha: {{right}}; debajo: {{below}}; a la izquierda: {{left}}.",
@@ -154,7 +155,7 @@
         "quantityHelp": "Elige qué muestra la gráfica en función de la temperatura.",
         "scalePeaksHelp": "Divide cada curva de susceptibilidad o de capacidad calorífica por su máximo, para que las redes pequeñas sigan visibles.",
         "sizeHelp": "Ajusta el tamaño de la red para el próximo recorrido.",
-        "runSweepHelp": "Mide la red a 33 temperaturas, de 3,2 a 1,6 J sobre k. Se guardan como máximo 10 recorridos por tamaño.",
+        "runSweepHelp": "Mide las redes de hasta 64 espines por lado a 33 temperaturas, de 3,2 a 1,6 J sobre k, y las más grandes a 31 temperaturas, de 2,45 a 2,15. Las más grandes tardan minutos. Se guardan como máximo 10 recorridos por tamaño.",
         "stopSweepHelp": "Detiene el recorrido y lo descarta.",
         "clearDataHelp": "Quita todos los recorridos de la gráfica y de la tabla.",
         "estimateHelp": "Ajusta tu estimación de la temperatura de transición, en J sobre k.",

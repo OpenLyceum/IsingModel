@@ -27,15 +27,21 @@ src/
 - **Random-site Metropolis on Domains.** An ordered pass is faster but accepts every ΔE ≤ 0 flip in
   sequence, which makes hot lattices blink. Random choice gives the dynamics usually described.
 - **Metropolis plus Wolff on Transition.** Near T_c a 32 × 32 or larger lattice needs hundreds to
-  thousands of Metropolis sweeps to forget its state. A cluster flip after each sweep removes most
+  thousands of Metropolis sweeps to forget its state. Cluster flips after each sweep remove most
   of that slowdown, and both updates keep the Boltzmann distribution.
+- **Clusters per update are fixed while measuring.** Equilibration flips clusters until half the
+  lattice has turned over and records their mean size; measurement then uses the matching fixed
+  number. Measuring after "enough spins flipped" would favor states that follow a large cluster.
+- **Two temperature schedules.** `sweepTemperatures` gives lattices of 128 and up a narrow range with
+  0.01 steps, because their peaks are narrower than the 0.05 steps of the wide range.
 - **Uncertainty from repeated sweeps.** Updates within a sweep are correlated, so the error bars and
   the peak ranges compare independent sweeps.
-- **Fixed work per frame.** `TransitionModel.step` ignores dt. A sweep takes about 100 frames for
-  L = 8 or 16, 270 for 32 and 1100 for 64. Domains
+- **Fixed work per frame.** `TransitionModel.step` ignores dt. It makes about
+  350,000 spin visits per frame, so a sweep takes about 100 frames for L = 8, 750 for 64, 2600 for 128,
+  3200 for 256 and 11,500 for 512. Domains
   caps itself at 8 sweeps or 350,000 attempted flips per frame, whichever is less, and drops the
   rest. A 1024 × 1024 sweep exceeds that, so `makePartOfSweep` spreads it over three frames.
-- **Own random generator.** A sweep of the 64 × 64 lattice draws hundreds of millions of numbers, so
+- **Own random generator.** A large temperature sweep draws billions of numbers, so
   `SpinRandom` implements sfc32 in a few integer operations.
 - **Bitmap lattice.** `SpinLatticeNode` writes one pixel per spin and scales the bitmap without
   smoothing. Drawing rectangles left seams between rows at fractional screen scales.

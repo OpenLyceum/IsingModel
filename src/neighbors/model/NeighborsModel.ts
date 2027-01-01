@@ -1,7 +1,7 @@
 /**
  * NeighborsModel.ts
  *
- * A 6 × 6 lattice the student flips by hand. They select a spin, predict the
+ * A small lattice the student flips by hand. They select a spin, predict the
  * energy change of flipping it, check the prediction against its four bonds and
  * then flip it or move on. Nothing here runs in time.
  */
@@ -13,9 +13,9 @@ import { IsingLattice } from "../../common/model/IsingLattice.js";
 import { SpinRandom } from "../../common/model/SpinRandom.js";
 import {
   type FLIP_ENERGY_CHANGES,
-  NEIGHBORS_INITIAL_SELECTION,
-  NEIGHBORS_LATTICE_SIZE,
   NEIGHBORS_SEED,
+  NEIGHBORS_SIZE_DEFAULT,
+  NEIGHBORS_SIZES,
   NEIGHBORS_TEMPERATURE_DEFAULT,
   NEIGHBORS_TEMPERATURE_RANGE,
 } from "../../IsingModelConstants.js";
@@ -23,12 +23,18 @@ import {
 /** A predicted ΔE/J, or null before the student chooses one. */
 export type EnergyPrediction = (typeof FLIP_ENERGY_CHANGES)[number] | null;
 
+/** The spin selected at the start: just above and left of the middle. */
+function initialSelection(size: number): number {
+  const middle = size / 2 - 1;
+  return middle * size + middle;
+}
+
 export class NeighborsModel implements TModel {
-  public readonly lattice = new IsingLattice(NEIGHBORS_LATTICE_SIZE);
+  public readonly sizeProperty = new NumberProperty(NEIGHBORS_SIZE_DEFAULT, { validValues: [...NEIGHBORS_SIZES] });
   /** Index of the selected spin. */
-  public readonly selectedSiteProperty = new NumberProperty(NEIGHBORS_INITIAL_SELECTION, {
+  public readonly selectedSiteProperty = new NumberProperty(initialSelection(NEIGHBORS_SIZE_DEFAULT), {
     numberType: "Integer",
-    range: new Range(0, NEIGHBORS_LATTICE_SIZE ** 2 - 1),
+    range: new Range(0, Math.max(...NEIGHBORS_SIZES) ** 2 - 1),
   });
   public readonly predictionProperty = new Property<EnergyPrediction>(null);
   /** Whether the prediction for this spin has been checked and the answer shown. */
@@ -39,13 +45,27 @@ export class NeighborsModel implements TModel {
   /** Checked predictions, and how many were right. */
   public readonly checkedCountProperty = new NumberProperty(0);
   public readonly correctCountProperty = new NumberProperty(0);
-  /** Fires after any spin changes. */
+  /** Fires after any spin changes, or the whole lattice is replaced. */
   public readonly latticeChangedEmitter = new Emitter();
 
+  private currentLattice = new IsingLattice(NEIGHBORS_SIZE_DEFAULT);
   private readonly random = new SpinRandom(NEIGHBORS_SEED);
 
   public constructor() {
     this.lattice.randomize(this.random);
+    this.sizeProperty.lazyLink((size) => {
+      this.clearPrediction();
+      this.currentLattice = new IsingLattice(size);
+      this.lattice.randomize(this.random);
+      // The new size and spins must be in place before listeners hear of the new selection.
+      this.selectedSiteProperty.value = initialSelection(size);
+      this.latticeChangedEmitter.emit();
+    });
+  }
+
+  /** The lattice on screen. Replaced when the size changes, so look it up on every use. */
+  public get lattice(): IsingLattice {
+    return this.currentLattice;
   }
 
   /** ΔE/J of flipping the selected spin. */
@@ -120,6 +140,8 @@ export class NeighborsModel implements TModel {
     this.temperatureProperty.reset();
     this.checkedCountProperty.reset();
     this.correctCountProperty.reset();
+    // Changing the size draws random numbers, so re-seed after it.
+    this.sizeProperty.reset();
     this.selectedSiteProperty.reset();
     this.random.setSeed(NEIGHBORS_SEED);
     this.lattice.randomize(this.random);
@@ -132,6 +154,7 @@ export class NeighborsModel implements TModel {
   }
 
   public dispose(): void {
+    this.sizeProperty.dispose();
     this.selectedSiteProperty.dispose();
     this.predictionProperty.dispose();
     this.checkedProperty.dispose();

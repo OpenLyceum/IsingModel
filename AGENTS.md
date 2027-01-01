@@ -18,7 +18,7 @@ Ising Model (`ising-model`) has three screens about spins on a square lattice: N
 | `src/common/view/SpinLatticeNode.ts` | Canvas picture of a lattice, one bitmap pixel per spin |
 | `src/common/view/GraphFrameNode.ts` | Axes, grid and titles shared by both graphs |
 | `src/neighbors/model/NeighborsModel.ts` | Selection, prediction, check and flip |
-| `src/neighbors/view/NeighborsLatticeNode.ts` | The 6 × 6 lattice, its repeated border and the selection |
+| `src/neighbors/view/NeighborsLatticeNode.ts` | The lattice of arrows, its repeated border and the selection |
 | `src/domains/model/DomainsModel.ts` | Sweeping lattice, history, averages and snapshots |
 | `src/transition/model/TemperatureSweep.ts` | One independent run over all temperatures |
 | `src/transition/model/TransitionModel.ts` | Sweeps per size, averaged curves, peaks and the estimate |
@@ -30,6 +30,7 @@ Ising Model (`ising-model`) has three screens about spins on a square lattice: N
 - **Models replace their lattices.** Look up `model.lattice` or `model.displayedLattice` on each paint and never cache it.
 - **Restarting Domains draws random numbers**, so `reset()` re-seeds after resetting the size and before the final `restart`.
 - **Transition does a fixed amount of work per frame**, independent of dt, so that the same clicks give the same data. Do not switch it to a time budget.
+- **Do not measure after a data-dependent number of clusters.** `TemperatureSweep` fixes it at the end of equilibration; see the implementation notes.
 - **Error bars compare whole sweeps.** Measurements within one sweep are correlated, so never compute an uncertainty from the number of updates.
 - **The Neighbors prediction uses aqua radio buttons** because rectangular groups assert that one button is selected, and the prediction starts as `null`.
 - **Keep T_c out of anything visible before a check.** The estimate is the point of the Transition screen.

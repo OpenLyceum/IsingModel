@@ -30,6 +30,7 @@ export class IsingLattice {
   /** E/J, kept up to date by every change. */
   private totalEnergy: number;
   private readonly clusterStack: Int32Array;
+  private neighborSites: Int32Array | null = null;
 
   /** Every spin starts up. */
   public constructor(size: number) {
@@ -140,41 +141,55 @@ export class IsingLattice {
     this.spinSum = sum;
   }
 
-  /** Grow one Wolff cluster from a random spin and flip all of it. */
-  public clusterFlip(temperature: number, random: SpinRandom): void {
-    const { spins, clusterStack, size, siteCount } = this;
-    const lastRow = siteCount - size;
+  /** Grow one Wolff cluster from a random spin and flip all of it. Returns the number of spins flipped. */
+  public clusterFlip(temperature: number, random: SpinRandom): number {
+    const { spins, clusterStack } = this;
+    const neighbors = this.neighborTable();
     const joinProbability = 1 - Math.exp(-2 / temperature);
-    const start = random.nextIndex(siteCount);
+    const start = random.nextIndex(this.siteCount);
     const oldSpin = spins[start] as number;
-    let energy = this.totalEnergy;
+    let flipped = 0;
     let depth = 0;
-    let flipped = 1;
+    let alignment = 0;
 
     // Flipping a spin as it joins marks it as visited. Its energy change is the sum
     // over its bonds at that moment; bonds inside the cluster cancel once both ends flip.
     const flipSite = (site: number): void => {
-      energy += this.flipEnergyChange(site);
+      const first = NEIGHBOR_COUNT * site;
+      alignment +=
+        (spins[neighbors[first] as number] as number) +
+        (spins[neighbors[first + 1] as number] as number) +
+        (spins[neighbors[first + 2] as number] as number) +
+        (spins[neighbors[first + 3] as number] as number);
       spins[site] = -oldSpin;
       clusterStack[depth++] = site;
-    };
-    const tryJoin = (site: number): void => {
-      if (spins[site] === oldSpin && random.nextDouble() < joinProbability) {
-        flipSite(site);
-        flipped++;
-      }
+      flipped++;
     };
     flipSite(start);
     while (depth > 0) {
-      const site = clusterStack[--depth] as number;
-      const column = site % size;
-      tryJoin(site < size ? site + lastRow : site - size);
-      tryJoin(column === size - 1 ? site - size + 1 : site + 1);
-      tryJoin(site >= lastRow ? site - lastRow : site + size);
-      tryJoin(column === 0 ? site + size - 1 : site - 1);
+      const first = NEIGHBOR_COUNT * (clusterStack[--depth] as number);
+      for (let i = first; i < first + NEIGHBOR_COUNT; i++) {
+        const neighbor = neighbors[i] as number;
+        if (spins[neighbor] === oldSpin && random.nextDouble() < joinProbability) {
+          flipSite(neighbor);
+        }
+      }
     }
-    this.totalEnergy = energy;
+    this.totalEnergy += 2 * oldSpin * alignment;
     this.spinSum -= 2 * oldSpin * flipped;
+    return flipped;
+  }
+
+  /** The four neighbors of every site in turn. Built on first use, since only clusters need it. */
+  private neighborTable(): Int32Array {
+    if (!this.neighborSites) {
+      const table = new Int32Array(NEIGHBOR_COUNT * this.siteCount);
+      for (let site = 0; site < this.siteCount; site++) {
+        table.set(this.neighborsOf(site), NEIGHBOR_COUNT * site);
+      }
+      this.neighborSites = table;
+    }
+    return this.neighborSites;
   }
 
   private recount(): void {

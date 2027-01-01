@@ -32,7 +32,7 @@ sharp temperature when the lattice is infinite.
 
 ## Neighbors
 
-The lattice is 6 × 6 and wraps around at its edges, so every spin has four neighbors. The faded
+The lattice has 6 (default), 8, 12 or 16 spins per side and wraps around at its edges, so every spin has four neighbors. The faded
 border repeats the opposite edge. A bond between aligned spins has energy −J and one between
 opposed spins +J. Flipping a spin reverses the sign of its four bonds and leaves the others alone:
 
@@ -73,21 +73,29 @@ from 0.5 to 5 J/k.
 
 ## Transition
 
-Each sweep starts from random spins at T = 3.2 J/k and steps down to 1.6 J/k in steps of 0.05. At
-every temperature the first 200 updates are discarded and the next 1000 are measured:
+Each sweep starts from random spins and steps the temperature down. Lattices of 8, 16, 32 and 64
+spins per side go from 3.2 to 1.6 J/k in steps of 0.05. Those of 128, 256 and 512 have much narrower
+peaks, which such steps would miss, so they go only from 2.45 to 2.15 J/k in steps of 0.01. At every
+temperature the first 200 updates are discarded and the next 1000 are measured (100 and 300 for 256
+and 512):
 
   |m| = ⟨|M|⟩/N,  χ = (⟨M²⟩ − ⟨|M|⟩²)/(N kT),  C = (⟨E²⟩ − ⟨E⟩²)/(N kT²).
 
-One update here is a Metropolis sweep followed by the flip of one Wolff cluster, which settles much
-faster near the transition and has the same equilibrium averages.
+One update here is a Metropolis sweep followed by enough Wolff cluster flips to turn over about half
+the lattice. This settles much faster near the transition and has the same equilibrium averages.
+
+On a typical laptop a sweep takes about 2 seconds for 8 and 16, 3 for 32, 13 for 64, 45 for 128, 1
+minute for 256 and 3 minutes for 512. The status line shows the progress, and a sweep can be stopped.
 
 Repeating a sweep gives an independent measurement. With two or more sweeps of a size, the points
 are means, the error bars are standard errors of the mean, and the table lists the lowest and
-highest peak temperature found. Each temperature step is 0.05, so a single value in the table is
-uncertain by at least about half a step.
+highest peak temperature found. A single value in the table is uncertain by at least about half a
+temperature step. For 512, the peak is narrower than even the 0.01 step, so its measured height comes
+out too low, although its position is right to within a step.
 
 Peaks are higher and lie closer to the transition as the lattice grows. With the default random
-numbers, typical susceptibility peaks are near 2.45 (L = 8), 2.40 (16), 2.35 (32) and 2.30 J/k (64).
+numbers, typical susceptibility peaks are near 2.50 J/k (L = 8), 2.40 (16), 2.35 (32), 2.30 (64), 2.28 (128
+and 256) and 2.27 (512).
 Students should follow that trend to an infinite lattice and not quote the peak of a single size.
 
 The estimate is compared with Onsager's exact result for the infinite lattice,

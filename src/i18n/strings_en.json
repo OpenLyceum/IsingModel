@@ -65,7 +65,7 @@
     "stopSweep": "Stop Sweep",
     "clearData": "Clear Data",
     "idleStatus": "Run a sweep from hot to cold. Repeat it to see how much the result varies.",
-    "runningPattern": "{{size}} × {{size}} at {{temperature}} J/k",
+    "runningPattern": "{{size}} × {{size}} at {{temperature}} J/k: {{percent}}% done",
     "tableHeading": "Peak temperatures (J/k)",
     "sizeHeader": "Size",
     "sweepsHeader": "Sweeps",
@@ -93,11 +93,11 @@
     },
     "neighbors": {
       "screenSummary": {
-        "playArea": "A 6 by 6 lattice of spins, each pointing up or down. One spin is selected and its four bonds are drawn. The lattice wraps around at its edges.",
-        "controlArea": "Controls record a prediction for the energy change of flipping the selected spin, check it, flip the spin, draw new random spins and set the temperature for the Metropolis rule.",
+        "playArea": "A square lattice of spins, each pointing up or down. One spin is selected and its four bonds are drawn. The lattice wraps around at its edges.",
+        "controlArea": "Controls record a prediction for the energy change of flipping the selected spin, check it, flip the spin, set the lattice size, draw new random spins and set the temperature for the Metropolis rule.",
         "interactionHint": "Select a spin with the arrow keys, count how many neighbors are aligned with it, then predict the energy change."
       },
-      "currentDetailsPattern": "The selected spin is in row {{row}}, column {{column}}, pointing {{spin}}. Above it is {{above}}, right {{right}}, below {{below}}, left {{left}}. Total energy {{energy}} J, magnetization {{magnetization}}.",
+      "currentDetailsPattern": "{{size}} by {{size}} lattice. The selected spin is in row {{row}}, column {{column}}, pointing {{spin}}. Above it is {{above}}, right {{right}}, below {{below}}, left {{left}}. Total energy {{energy}} J, magnetization {{magnetization}}.",
       "controls": {
         "lattice": "Spin lattice",
         "latticeHelp": "Use the arrow keys to select a spin. Moving past an edge wraps to the opposite side.",
@@ -107,7 +107,8 @@
         "flipHelp": "Flips the selected spin and starts a new prediction.",
         "newSpinsHelp": "Sets every spin up or down at random.",
         "temperatureHelp": "Sets the temperature used for the chance that the Metropolis rule accepts the flip.",
-        "resetAllHelp": "Returns the lattice, the prediction and the score to their starting state."
+        "resetAllHelp": "Returns the lattice, the prediction and the score to their starting state.",
+        "sizeHelp": "Sets the number of spins along each side. Changing it draws new random spins."
       },
       "responses": {
         "selectedPattern": "Row {{row}}, column {{column}}, {{spin}}. Above {{above}}, right {{right}}, below {{below}}, left {{left}}.",
@@ -154,7 +155,7 @@
         "quantityHelp": "Chooses what the graph shows against temperature.",
         "scalePeaksHelp": "Divides each susceptibility or heat capacity curve by its highest point, so that small lattices stay visible.",
         "sizeHelp": "Sets the lattice size for the next sweep.",
-        "runSweepHelp": "Measures the lattice at 33 temperatures from 3.2 down to 1.6 J over k. At most 10 sweeps are kept for each size.",
+        "runSweepHelp": "Measures lattices of up to 64 spins per side at 33 temperatures from 3.2 down to 1.6 J over k, and larger ones at 31 temperatures from 2.45 down to 2.15. The largest take minutes. At most 10 sweeps are kept for each size.",
         "stopSweepHelp": "Stops the sweep and discards it.",
         "clearDataHelp": "Removes every sweep from the graph and the table.",
         "estimateHelp": "Sets your estimate of the transition temperature, in J over k.",
