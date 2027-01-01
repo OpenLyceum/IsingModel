@@ -61,7 +61,9 @@ from 0.5 to 5 J/k.
 - A lattice cooled quickly from random spins sometimes ends up with two domains separated by
   straight boundaries that wrap around the lattice. This is a real feature of the model. Such a
   boundary costs energy, but no single flip on it lowers the energy, so it can last a very long
-  time. The sim says so when T < 2 J/k and |m| is still below 0.8 after 1000 sweeps.
+  time. Growing domains need a number of sweeps that grows as
+  L², so the sim says so only when T < 2 J/k and |m| is still below 0.8 after L² sweeps (4096 on the
+  default lattice).
 - |m| is plotted because a finite lattice can reverse its magnetization, and then the average of m
   itself is zero at every temperature.
 

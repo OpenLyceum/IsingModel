@@ -39,9 +39,9 @@ export class DomainsScreenSummaryContent extends ScreenSummaryContent {
           snapshots,
         }),
     );
-    // Restarting changes the spins without changing any Property listed above.
-    model.timer.timeProperty.link((time) => {
-      if (time === 0) {
+    // Restarting and stepping can change |m| without changing any Property listed above.
+    model.latticeChangedEmitter.addListener(() => {
+      if (!model.timer.isPlayingProperty.value || model.timer.timeProperty.value === 0) {
         currentDetailsProperty.recomputeDerivation();
       }
     });

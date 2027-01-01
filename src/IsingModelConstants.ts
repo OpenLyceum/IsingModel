@@ -67,9 +67,10 @@ export const AVERAGING_WINDOW = 500;
 export const SNAPSHOT_CAPACITY = 3;
 /** Below this temperature a settled lattice has |m| above 0.9. */
 export const STRIPE_TEMPERATURE = 2;
-/** A cold lattice below this |m| after STRIPE_MIN_SWEEPS is still split into domains. */
+/** A cold lattice still below this |m| after STRIPE_SWEEPS_PER_SITE × L² sweeps is stuck in domains. */
 export const STRIPE_MAGNETIZATION = 0.8;
-export const STRIPE_MIN_SWEEPS = 1000;
+/** Domains take a time proportional to L² to cross the lattice, so the wait grows with L². */
+export const STRIPE_SWEEPS_PER_SITE = 1;
 export const DOMAINS_SEED = 1944;
 
 // ── Transition ───────────────────────────────────────────────────────────────

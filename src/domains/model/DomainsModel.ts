@@ -25,7 +25,7 @@ import {
   MAX_SWEEPS_PER_FRAME,
   SNAPSHOT_CAPACITY,
   STRIPE_MAGNETIZATION,
-  STRIPE_MIN_SWEEPS,
+  STRIPE_SWEEPS_PER_SITE,
   STRIPE_TEMPERATURE,
   SWEEPS_PER_SECOND_FAST,
   SWEEPS_PER_SECOND_NORMAL,
@@ -102,7 +102,7 @@ export class DomainsModel implements TModel {
   public get isStuckInDomains(): boolean {
     return (
       this.temperatureProperty.value < STRIPE_TEMPERATURE &&
-      this.sweepsAtTemperatureProperty.value >= STRIPE_MIN_SWEEPS &&
+      this.sweepsAtTemperatureProperty.value >= STRIPE_SWEEPS_PER_SITE * this.lattice.siteCount &&
       this.lattice.absoluteMagnetizationPerSpin < STRIPE_MAGNETIZATION
     );
   }

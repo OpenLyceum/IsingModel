@@ -48,6 +48,7 @@ describe("DomainsModel", () => {
 
   it("reports a cold lattice that is still split into domains", () => {
     const model = new DomainsModel();
+    model.sizeProperty.value = 32;
     const { lattice } = model;
     for (let site = 0; site < lattice.siteCount; site++) {
       const up = site % lattice.size < lattice.size / 2;
@@ -55,9 +56,10 @@ describe("DomainsModel", () => {
         lattice.flip(site);
       }
     }
-    model.temperatureProperty.value = 1;
+    model.temperatureProperty.value = 0.5;
+    model.makeSweeps(1023);
     expect(model.isStuckInDomains).toBe(false);
-    model.makeSweeps(1000);
+    model.makeSweeps(1);
     expect(model.isStuckInDomains).toBe(true);
   });
 
